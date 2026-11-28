@@ -1,0 +1,3 @@
+view private people:
+  title: 'View private people'
+  description: 'See the people a space keeps private, such as the students of a school, and talk about them with the avatar. The person themselves always sees their own profile.'

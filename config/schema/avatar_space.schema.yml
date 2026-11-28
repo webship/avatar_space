@@ -5,3 +5,12 @@ avatar_space.settings:
     top_toolbar:
       type: boolean
       label: 'The administration toolbar at the top of the page, instead of the Navigation sidebar'
+    private_people:
+      type: sequence
+      label: 'The content types of people kept private: only people with "View private people" and the person themselves see them'
+      sequence:
+        type: string
+        label: 'Content type'
+    account_field:
+      type: string
+      label: 'The field that links a person to their account, so they see their own profile'

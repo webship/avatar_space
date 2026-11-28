@@ -9,12 +9,14 @@ use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Extension\ModuleInstallerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\State\StateInterface;
-use Drupal\Core\Theme\ThemeManagerInterface;
 
 /**
- * Hook implementations for Avatar Space.
+ * Finishes a space's setup: the toolbar at the top, the content permissions.
+ *
+ * Apart from the other hooks: the module installer it needs cannot be built in
+ * the middle of the Drupal CMS installer, only once it has finished.
  */
-final class AvatarSpaceHooks {
+final class SpaceSetupHooks {
 
   /**
    * The state key holding the admin bar the space has now.
@@ -29,32 +31,26 @@ final class AvatarSpaceHooks {
     private readonly ModuleHandlerInterface $moduleHandler,
     private readonly ModuleInstallerInterface $moduleInstaller,
     private readonly StateInterface $state,
-    private readonly ThemeManagerInterface $themeManager,
   ) {}
-
-  /**
-   * Implements hook_page_attachments().
-   *
-   * The spaces draw their pages with Gin: their main menu shows as tabs.
-   */
-  #[Hook('page_attachments')]
-  public function pageAttachments(array &$attachments): void {
-    if ($this->themeManager->getActiveTheme()->getName() === 'gin') {
-      $attachments['#attached']['library'][] = 'avatar_space/space';
-    }
-  }
 
   /**
    * Implements hook_modules_uninstalled().
    *
    * The Drupal CMS installer uninstalls itself as its last step. The site is
    * complete then, and modules can be swapped, which a recipe cannot do while
-   * it installs a site: so a new space opens with its top toolbar.
+   * it installs a site: so a new space opens with its top toolbar, and with
+   * its content permissions built.
    */
   #[Hook('modules_uninstalled')]
   public function modulesUninstalled(array $modules): void {
     if (in_array('drupal_cms_installer', $modules, TRUE)) {
       $this->applyTopToolbar();
+      // Avatar Space keeps some people private with node access grants: the
+      // new site's content gets its grants now, so nobody is asked to
+      // rebuild the content permissions on day one.
+      if (node_access_needs_rebuild()) {
+        node_access_rebuild();
+      }
     }
   }
 
