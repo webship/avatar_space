@@ -1,0 +1,7 @@
+avatar_space.settings:
+  type: config_object
+  label: 'Avatar Space settings'
+  mapping:
+    top_toolbar:
+      type: boolean
+      label: 'The administration toolbar at the top of the page, instead of the Navigation sidebar'

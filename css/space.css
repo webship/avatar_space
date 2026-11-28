@@ -1,0 +1,36 @@
+/**
+ * @file
+ * A space in Gin: its main menu as tabs, in the space's own color.
+ */
+.region-pre-content .menu--main > .menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  border-block-end: 1px solid var(--gin-border-color, #d4d4d8);
+}
+.region-pre-content .menu--main .menu-item {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.region-pre-content .menu--main .menu-item a {
+  display: block;
+  margin-block-end: -1px;
+  padding: 0.625rem 1rem;
+  text-decoration: none;
+  color: var(--gin-color-text, #222330);
+  border-block-end: 3px solid transparent;
+  font-weight: 600;
+}
+.region-pre-content .menu--main .menu-item a:hover,
+.region-pre-content .menu--main .menu-item a:focus {
+  color: var(--gin-color-primary, #9a3412);
+}
+.region-pre-content .menu--main .menu-item a.is-active,
+.region-pre-content .menu--main .menu-item--active-trail > a {
+  color: var(--gin-color-primary, #9a3412);
+  border-block-end-color: var(--gin-color-primary, #9a3412);
+}

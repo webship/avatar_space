@@ -16,11 +16,36 @@ final class SpaceBrands {
    * The spaces: their label, logo file and colors (#rrggbb).
    */
   public const SPACES = [
-    'family' => ['label' => 'Family Space', 'logo' => 'family.svg', 'primary' => '#9a3412', 'hover' => '#7c2d12'],
-    'school' => ['label' => 'School Space', 'logo' => 'school.svg', 'primary' => '#1e40af', 'hover' => '#1e3a8a'],
-    'university' => ['label' => 'University Space', 'logo' => 'university.svg', 'primary' => '#4c1d95', 'hover' => '#3b0764'],
-    'company' => ['label' => 'Company Space', 'logo' => 'company.svg', 'primary' => '#115e59', 'hover' => '#134e4a'],
-    'organization' => ['label' => 'Organization Space', 'logo' => 'organization.svg', 'primary' => '#166534', 'hover' => '#14532d'],
+    'family' => [
+      'label' => 'Family Space',
+      'logo' => 'family.svg',
+      'primary' => '#9a3412',
+      'hover' => '#7c2d12',
+    ],
+    'school' => [
+      'label' => 'School Space',
+      'logo' => 'school.svg',
+      'primary' => '#1e40af',
+      'hover' => '#1e3a8a',
+    ],
+    'university' => [
+      'label' => 'University Space',
+      'logo' => 'university.svg',
+      'primary' => '#4c1d95',
+      'hover' => '#3b0764',
+    ],
+    'company' => [
+      'label' => 'Company Space',
+      'logo' => 'company.svg',
+      'primary' => '#115e59',
+      'hover' => '#134e4a',
+    ],
+    'organization' => [
+      'label' => 'Organization Space',
+      'logo' => 'organization.svg',
+      'primary' => '#166534',
+      'hover' => '#14532d',
+    ],
   ];
 
   /**

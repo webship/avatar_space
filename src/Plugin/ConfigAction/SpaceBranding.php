@@ -17,9 +17,10 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 /**
  * Brands a theme for a space: its logo, favicon and colors.
  *
- * In a recipe, on a theme's settings:
+ * In a recipe, on a theme's settings: Gin gets its accent and focus colors,
+ * a UI Skins theme such as UI Suite UIkit its design tokens.
  * @code
- * ui_suite_uikit.settings:
+ * gin.settings:
  *   brandSpace: family
  * @endcode
  */
@@ -62,8 +63,19 @@ final class SpaceBranding implements ConfigActionPluginInterface, ContainerFacto
       ->set('favicon.use_default', FALSE)
       ->set('favicon.path', $logo)
       ->set('favicon.mimetype', 'image/svg+xml');
-    $variables = (array) $config->get('third_party_settings.ui_skins.css_variables');
-    $config->set('third_party_settings.ui_skins.css_variables', SpaceBrands::cssVariables($space) + $variables);
+    $brand = SpaceBrands::SPACES[$space];
+    if ($configName === 'gin.settings') {
+      // Gin: its accent and focus colors.
+      $config->set('preset_accent_color', 'custom')
+        ->set('accent_color', $brand['primary'])
+        ->set('preset_focus_color', 'custom')
+        ->set('focus_color', $brand['hover']);
+    }
+    else {
+      // UI Suite UIkit and other UI Skins themes: the design tokens.
+      $variables = (array) $config->get('third_party_settings.ui_skins.css_variables');
+      $config->set('third_party_settings.ui_skins.css_variables', SpaceBrands::cssVariables($space) + $variables);
+    }
     $config->save();
   }
 
