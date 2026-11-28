@@ -1,0 +1,5 @@
+name: 'Avatar Space'
+type: module
+description: 'The shared base of the Avatar Space site templates (Family, School, University, Company and Organization Space): each space''s colors and logo.'
+package: Avatar
+core_version_requirement: ^11.4 || ^12

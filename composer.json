@@ -1,0 +1,10 @@
+{
+    "name": "drupal/avatar_space",
+    "description": "The shared base of the Avatar Space site templates: each space's colors and logo.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://www.drupal.org/project/avatar_space",
+    "require": {
+        "drupal/core": "^11.4 || ^12"
+    }
+}

@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\avatar_space\Plugin\ConfigAction;
+
+use Drupal\avatar_space\SpaceBrands;
+use Drupal\Core\Config\Action\Attribute\ConfigAction;
+use Drupal\Core\Config\Action\ConfigActionException;
+use Drupal\Core\Config\Action\ConfigActionPluginInterface;
+use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Extension\ExtensionPathResolver;
+use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+
+/**
+ * Brands a theme for a space: its logo, favicon and colors.
+ *
+ * In a recipe, on a theme's settings:
+ * @code
+ * ui_suite_uikit.settings:
+ *   brandSpace: family
+ * @endcode
+ */
+#[ConfigAction(
+  id: 'brandSpace',
+  admin_label: new TranslatableMarkup('Brand a space: its logo and colors'),
+)]
+final class SpaceBranding implements ConfigActionPluginInterface, ContainerFactoryPluginInterface {
+
+  /**
+   * Constructs the action.
+   */
+  public function __construct(
+    private readonly ConfigFactoryInterface $configFactory,
+    private readonly ExtensionPathResolver $extensionPathResolver,
+  ) {}
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition): static {
+    return new static(
+      $container->get('config.factory'),
+      $container->get('extension.path.resolver'),
+    );
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function apply(string $configName, mixed $value): void {
+    $space = is_string($value) ? $value : '';
+    if (!isset(SpaceBrands::SPACES[$space])) {
+      throw new ConfigActionException(sprintf('"%s" is not a space: use one of %s.', $space, implode(', ', array_keys(SpaceBrands::SPACES))));
+    }
+    $logo = $this->extensionPathResolver->getPath('module', 'avatar_space') . '/images/' . SpaceBrands::SPACES[$space]['logo'];
+    $config = $this->configFactory->getEditable($configName);
+    $config->set('logo.use_default', FALSE)
+      ->set('logo.path', $logo)
+      ->set('favicon.use_default', FALSE)
+      ->set('favicon.path', $logo)
+      ->set('favicon.mimetype', 'image/svg+xml');
+    $variables = (array) $config->get('third_party_settings.ui_skins.css_variables');
+    $config->set('third_party_settings.ui_skins.css_variables', SpaceBrands::cssVariables($space) + $variables);
+    $config->save();
+  }
+
+}
