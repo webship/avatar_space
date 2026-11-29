@@ -59,7 +59,7 @@ colors, a soft pattern of its icon, its name and its guide waving.
 
 ## The guide of the spaces
 
-The Explainer: a warm, round cartoon professor with a silver mane and beard, gold glasses, a bow tie,
+The Explainer: a warm, round cartoon professor with wild white hair and a white moustache, gold glasses, a bow tie,
 a cardigan and a big graduation cap he can take off, for the School,
 University, Company and Organization spaces. Avatars name him
 `avatar_space:explainer` as their model and picture (the Avatar module finds
