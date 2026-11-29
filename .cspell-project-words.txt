@@ -12,3 +12,7 @@ uikit
 UIkit
 rrggbb
 rrggbbaa
+clubmember
+clubbooking
+clinicpatient
+teammember

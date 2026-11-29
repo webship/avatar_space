@@ -35,6 +35,19 @@ chatbot (see [Avatar](https://www.drupal.org/project/avatar) and
 types), `account_field` (the field that links a person to their account,
 `field_account` by default).
 
+## Several spaces on one site
+
+A space lists its private people with the `addPrivatePeople` config action,
+which adds to the list instead of replacing it, so the people of every space
+applied to the site stay private:
+
+```yaml
+avatar_space.settings:
+  addPrivatePeople:
+    - clubmember
+    - clubbooking
+```
+
 ## The log-in page
 
 The `brandSpace` config action also gives Gin Login the space's icon as its
