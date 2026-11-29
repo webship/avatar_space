@@ -35,6 +35,12 @@ chatbot (see [Avatar](https://www.drupal.org/project/avatar) and
 types), `account_field` (the field that links a person to their account,
 `field_account` by default).
 
+## The log-in page
+
+The `brandSpace` config action also gives Gin Login the space's icon as its
+logo and its own log-in image (`images/login-<space>.jpg`): the space's
+colors, a soft pattern of its icon, its name and its guide waving.
+
 ## The guide of the spaces
 
 The Explainer: a warm, round cartoon professor with a silver mane and beard, gold glasses, a bow tie,

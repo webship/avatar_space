@@ -77,6 +77,17 @@ final class SpaceBranding implements ConfigActionPluginInterface, ContainerFacto
       $config->set('third_party_settings.ui_skins.css_variables', SpaceBrands::cssVariables($space) + $variables);
     }
     $config->save();
+
+    // Gin Login: the space's icon and log-in image on the log-in pages.
+    $login = $this->configFactory->getEditable('gin_login.settings');
+    if (!$login->isNew()) {
+      $images = $this->extensionPathResolver->getPath('module', 'avatar_space') . '/images/';
+      $login->set('logo.use_default', FALSE)
+        ->set('logo.path', $logo)
+        ->set('brand_image.use_default', FALSE)
+        ->set('brand_image.path', $images . $brand['login'])
+        ->save();
+    }
   }
 
 }

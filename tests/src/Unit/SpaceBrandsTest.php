@@ -45,6 +45,8 @@ final class SpaceBrandsTest extends UnitTestCase {
     $this->assertSame($space . '.svg', $brand['logo']);
     $logo = dirname(__DIR__, 3) . '/images/' . $brand['logo'];
     $this->assertFileExists($logo);
+    $this->assertSame('login-' . $space . '.jpg', $brand['login']);
+    $this->assertFileExists(dirname(__DIR__, 3) . '/images/' . $brand['login']);
     $this->assertStringContainsString('<svg', (string) file_get_contents($logo));
     $this->assertMatchesRegularExpression('/^#[0-9a-f]{6}$/', $brand['primary']);
     $this->assertMatchesRegularExpression('/^#[0-9a-f]{6}$/', $brand['hover']);
