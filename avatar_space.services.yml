@@ -1,0 +1,6 @@
+services:
+  avatar_space.recipe_applied_subscriber:
+    class: Drupal\avatar_space\EventSubscriber\RecipeAppliedSubscriber
+    autowire: true
+    tags:
+      - { name: event_subscriber }

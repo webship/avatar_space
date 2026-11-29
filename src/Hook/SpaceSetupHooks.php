@@ -22,7 +22,7 @@ final class SpaceSetupHooks {
   /**
    * The state key holding the admin bar the space has now.
    */
-  private const STATE_KEY = 'avatar_space.top_toolbar';
+  public const STATE_KEY = 'avatar_space.top_toolbar';
 
   /**
    * Constructs the hooks.

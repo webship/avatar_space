@@ -48,6 +48,9 @@ avatar_space.settings:
     - clubbooking
 ```
 
+Applying another space installs Navigation again; with `top_toolbar` on,
+the next cron run gives the top toolbar back.
+
 ## The log-in page
 
 The `brandSpace` config action also gives Gin Login the space's icon as its
