@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class SpaceBrandsTest extends UnitTestCase {
 
   /**
-   * The five spaces, by their keyword.
+   * The spaces, by their keyword.
    */
   public static function spaces(): array {
     return [
@@ -25,11 +25,13 @@ final class SpaceBrandsTest extends UnitTestCase {
       'university' => ['university', 'University Space'],
       'company' => ['company', 'Company Space'],
       'organization' => ['organization', 'Organization Space'],
+      'club' => ['club', 'Club Space'],
+      'clinic' => ['clinic', 'Clinic Space'],
     ];
   }
 
   /**
-   * There are five spaces, and no other.
+   * These spaces, and no other.
    */
   public function testSpaces(): void {
     $this->assertSame(array_keys(self::spaces()), array_keys(SpaceBrands::SPACES));

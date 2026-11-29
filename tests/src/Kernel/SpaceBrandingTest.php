@@ -24,7 +24,7 @@ final class SpaceBrandingTest extends KernelTestBase {
   protected static $modules = ['avatar_space', 'avatar_space_test', 'system'];
 
   /**
-   * The five spaces, by their keyword.
+   * The spaces, by their keyword.
    */
   public static function spaces(): array {
     return array_map(static fn (string $space): array => [$space], array_combine(array_keys(SpaceBrands::SPACES), array_keys(SpaceBrands::SPACES)));
@@ -120,7 +120,7 @@ final class SpaceBrandingTest extends KernelTestBase {
       $this->fail('The action took a value that is not a space.');
     }
     catch (ConfigActionException $exception) {
-      $this->assertStringContainsString('is not a space: use one of family, school, university, company, organization.', $exception->getMessage());
+      $this->assertStringContainsString('is not a space: use one of family, school, university, company, organization, club, clinic.', $exception->getMessage());
     }
     $this->assertTrue($this->config('gin.settings')->isNew());
   }

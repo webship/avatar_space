@@ -51,6 +51,20 @@ final class SpaceBrands {
       'primary' => '#166534',
       'hover' => '#14532d',
     ],
+    'club' => [
+      'label' => 'Club Space',
+      'logo' => 'club.svg',
+      'login' => 'login-club.jpg',
+      'primary' => '#9f1239',
+      'hover' => '#881337',
+    ],
+    'clinic' => [
+      'label' => 'Clinic Space',
+      'logo' => 'clinic.svg',
+      'login' => 'login-clinic.jpg',
+      'primary' => '#075985',
+      'hover' => '#0c4a6e',
+    ],
   ];
 
   /**
