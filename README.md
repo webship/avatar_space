@@ -33,13 +33,14 @@ types), `account_field` (the field that links a person to their account,
 
 ## The guide of the spaces
 
-Rajab Natshah, the Tech Explainer: a cartoon professor in a big graduation cap
-he can take off, for the School, University, Company and Organization spaces.
-Avatars name him `avatar_space:rajab` as their model (the Avatar module finds
-`models/rajab.vrm`, `images/rajab.png` and `images/rajab-face.png` here). His
-definition is `tools/rajab.json`; rebuild him with the Avatar module's
-character builder:
+The Explainer: a warm, round cartoon professor with a wild grey mane, a beard,
+a cardigan and a big graduation cap he can take off, for the School,
+University, Company and Organization spaces. Avatars name him
+`avatar_space:explainer` as their model and picture (the Avatar module finds
+`models/explainer.vrm`, `images/explainer.png` and
+`images/explainer-face.png` here). His definition is `tools/explainer.json`;
+rebuild him with the Avatar module's character builder:
 
 ```bash
-node ../avatar/tools/build-character.mjs tools/rajab.json --out models
+node ../avatar/tools/build-character.mjs tools/explainer.json --out models
 ```
