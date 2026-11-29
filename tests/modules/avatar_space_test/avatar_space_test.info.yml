@@ -1,0 +1,7 @@
+name: 'Avatar Space test'
+type: module
+description: 'The settings schema of the themes a space is branded on, for the tests of the "brandSpace" config action: Gin and UI Suite UIkit are not in the test build.'
+package: Testing
+core_version_requirement: ^11.4 || ^12
+dependencies:
+  - avatar_space:avatar_space

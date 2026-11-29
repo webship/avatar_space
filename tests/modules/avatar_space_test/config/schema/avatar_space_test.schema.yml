@@ -1,0 +1,40 @@
+# What the "brandSpace" config action writes on Gin: the settings every theme
+# has, and Gin's accent and focus colors.
+gin.settings:
+  type: theme_settings
+  label: 'Gin settings'
+  mapping:
+    preset_accent_color:
+      type: string
+      label: 'Accent color preset'
+    accent_color:
+      type: string
+      label: 'Custom accent color'
+    preset_focus_color:
+      type: string
+      label: 'Focus color preset'
+    focus_color:
+      type: string
+      label: 'Custom focus color'
+    classic_toolbar:
+      type: string
+      label: 'Toolbar'
+
+# What it writes on a UI Skins theme: the CSS variables, by scope.
+ui_suite_uikit.settings:
+  type: theme_settings
+  label: 'UI Suite UIkit settings'
+
+theme_settings.third_party.ui_skins:
+  type: mapping
+  label: 'UI Skins'
+  mapping:
+    css_variables:
+      type: sequence
+      label: 'CSS variables'
+      sequence:
+        type: sequence
+        label: 'CSS variable'
+        sequence:
+          type: string
+          label: 'Value'

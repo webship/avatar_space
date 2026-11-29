@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {  }
+name: 'Space test student'
+type: space_test_student
+description: 'A person the space keeps private, for the Avatar Space acceptance suite.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

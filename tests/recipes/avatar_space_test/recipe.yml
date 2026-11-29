@@ -1,0 +1,42 @@
+name: 'Avatar Space test fixtures'
+description: 'Sets up the Avatar Space acceptance suite: Gin in the colors of the School Space with the main menu as tabs, the toolbar at the top, a private and an open content type of people, the "Space test staff" role, and an avatar that is the guide of the spaces.'
+type: Testing
+install:
+  - node
+  - path
+  - block
+  - avatar
+  - avatar_space
+  - gin
+config:
+  strict: false
+  # A recipe installs a module's simple configuration only, and the site may be
+  # a space already: what is there stays (strict: false).
+  import:
+    avatar_space:
+      - avatar_space.settings
+  actions:
+    system.theme:
+      simpleConfigUpdate:
+        admin: gin
+    # As a space's site template does: the colors and logo of the space, and
+    # Gin's toolbar at the top once Navigation has given way.
+    gin.settings:
+      brandSpace: school
+      simpleConfigUpdate:
+        classic_toolbar: horizontal
+    avatar_space.settings:
+      simpleConfigUpdate:
+        top_toolbar: true
+        private_people:
+          - space_test_student
+        account_field: field_account
+    user.role.space_test_staff:
+      createIfNotExists:
+        id: space_test_staff
+        label: 'Space test staff'
+      grantPermissions:
+        - 'access content'
+        - 'view private people'
+        - 'talk to avatars'
+        - 'view the administration theme'

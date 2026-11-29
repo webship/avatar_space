@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_account
+    - node.type.space_test_student
+id: node.space_test_student.field_account
+field_name: field_account
+entity_type: node
+bundle: space_test_student
+label: Account
+description: 'The account of this person: they see their own profile.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: default
+  handler_settings:
+    include_anonymous: false
+field_type: entity_reference

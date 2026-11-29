@@ -9,6 +9,7 @@ use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Extension\ModuleInstallerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\State\StateInterface;
+use Drupal\node\NodeAccessRebuild;
 
 /**
  * Finishes a space's setup: the toolbar at the top, the content permissions.
@@ -31,6 +32,7 @@ final class SpaceSetupHooks {
     private readonly ModuleHandlerInterface $moduleHandler,
     private readonly ModuleInstallerInterface $moduleInstaller,
     private readonly StateInterface $state,
+    private readonly ?NodeAccessRebuild $nodeAccessRebuild = NULL,
   ) {}
 
   /**
@@ -44,13 +46,16 @@ final class SpaceSetupHooks {
   #[Hook('modules_uninstalled')]
   public function modulesUninstalled(array $modules): void {
     if (in_array('drupal_cms_installer', $modules, TRUE)) {
-      $this->applyTopToolbar();
       // Avatar Space keeps some people private with node access grants: the
       // new site's content gets its grants now, so nobody is asked to
-      // rebuild the content permissions on day one.
-      if (node_access_needs_rebuild()) {
-        node_access_rebuild();
+      // rebuild the content permissions on day one. Before the toolbar: the
+      // swap of modules builds a new container, and this service is of the
+      // one this object was built in. A site without the Node module has no
+      // content permissions, and no such service.
+      if ($this->nodeAccessRebuild?->needsRebuild()) {
+        $this->nodeAccessRebuild->rebuild();
       }
+      $this->applyTopToolbar();
     }
   }
 

@@ -1,0 +1,176 @@
+################################################################################
+# GitLab CI for the Avatar Space module on git.drupalcode.org.
+#
+# Drupal's GitLab CI templates run the standard gates: composer, PHPCS +
+# DrupalPractice, PHPStan, PHPUnit, cspell, ESLint and Stylelint. See
+# https://project.pages.drupalcode.org/gitlab_templates/
+#
+# On top of them, 'functional-testing (Drupal CMS)' builds a fresh Drupal CMS
+# with this module from a Composer path repository (and Avatar from its 1.0.x
+# branch until it has a release), creates the test accounts with random
+# passwords, applies tests/recipes/avatar_space_test, makes the people of
+# tests/fixtures/people.php and runs the webship-js acceptance suite
+# (tests/features) in Chromium.
+################################################################################
+
+include:
+  - project: $_GITLAB_TEMPLATES_REPO
+    ref: $_GITLAB_TEMPLATES_REF
+    file:
+      - '/includes/include.drupalci.main.yml'
+      - '/includes/include.drupalci.variables.yml'
+      - '/includes/include.drupalci.workflows.yml'
+
+variables:
+  # No yarn.lock is committed; let Yarn 4 create one in CI.
+  YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
+  OPT_IN_TEST_NEXT_MAJOR: 1
+  SKIP_TEST_ONLY_CHANGES: 1
+  # The character's definition is geometry; the model is binary.
+  _CSPELL_IGNORE_PATHS: 'tools/*,models/*,yarn.lock'
+
+# Twig 3.30.0 compiles core's drupal_escape filter into a call that fails on
+# every render; keep the CI build below it until a fixed release is out. Core's
+# own Yarn must not read this project's .yarnrc.yml.
+.composer-base:
+  before_script:
+    - composer require --dev --no-update "twig/twig:<3.30"
+  variables:
+    YARN_RC_FILENAME: .yarnrc.core.yml
+    YARN_NODE_LINKER: node-modules
+  # Keep the build under the runner's limit for an artifact upload (413): the
+  # jobs that use it never read the tests, docs or node_modules of others.
+  artifacts:
+    expire_in: 1 week
+    expose_as: 'web-vendor'
+    when: always
+    exclude:
+      - '.git'
+      - '.git/**/*'
+      - '$_WEB_ROOT/**/.git'
+      - '$_WEB_ROOT/**/.git/**/*'
+      - 'vendor/**/.git'
+      - 'vendor/**/.git/**/*'
+      - 'vendor/phpstan/phpstan/turbo-ext/**'
+      - '$_WEB_ROOT/modules/contrib/**/docs/**'
+      - '$_WEB_ROOT/modules/contrib/**/node_modules/**'
+      - '$_WEB_ROOT/themes/contrib/**/node_modules/**'
+      - 'vendor/**/docs/**'
+    name: artifacts-$CI_PIPELINE_ID-$CI_JOB_NAME_SLUG
+    paths:
+      - .
+
+# Drupal core's own Yarn (4.9) would read this project's .yarnrc.yml, whose
+# settings it does not know; the lint jobs use core's settings only.
+stylelint:
+  variables:
+    YARN_RC_FILENAME: .yarnrc.core.yml
+    YARN_NODE_LINKER: node-modules
+
+eslint:
+  variables:
+    YARN_RC_FILENAME: .yarnrc.core.yml
+    YARN_NODE_LINKER: node-modules
+
+.functional-testing:
+  extends: .testing-job-base
+  stage: test
+  needs: []
+  allow_failure: false
+  timeout: 50m
+  retry:
+    max: 1
+    when:
+      - job_execution_timeout
+      - runner_system_failure
+  services:
+    - name: $_CONFIG_DOCKERHUB_ROOT/$_TARGET_DB_TYPE-$_TARGET_DB_VERSION:$_TARGET_DB_IMAGE_TAG
+      alias: database
+  variables:
+    LAUNCH_URL: "http://localhost"
+    HEADLESS: "true"
+    BROWSER: "chromium"
+    FORCE_COLOR: "1"
+    WEBSHIP_REPORT_DISABLE: "1"
+    _BUILD_DIR: "/tmp/site-build"
+    SITE_PACKAGE: "drupal/cms:^2"
+    # The versions the Avatar module's AvatarBuilder maps.
+    THREE_VERSION: "0.185.1"
+    THREE_VRM_VERSION: "3.5.5"
+    INSTALL_PROFILE: "drupal_cms_installer"
+    DRUSH_BIN: "$_BUILD_DIR/vendor/bin/drush"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: on_success
+    - if: '$CI_COMMIT_REF_NAME =~ /^[0-9]+\.[0-9]+\.x$/'
+      when: on_success
+    - when: never
+  artifacts:
+    when: on_failure
+    paths:
+      - tests/reports
+      - tests/screenshots
+      - tests/videos
+    expire_in: 1 week
+  before_script:
+    # Node 24 from the official tarball (the image's NodeSource list can 403).
+    - rm -f /etc/apt/sources.list.d/nodesource.list /etc/apt/sources.list.d/nodesource.sources
+    - curl -fsSL https://nodejs.org/dist/latest-v24.x/ -o /tmp/node-index.html
+    - NODE_TARBALL=$(grep -oE 'node-v24\.[0-9.]+-linux-x64\.tar\.gz' /tmp/node-index.html | head -1)
+    - curl -fsSL "https://nodejs.org/dist/latest-v24.x/$NODE_TARBALL" -o /tmp/node.tar.gz
+    - tar -xzf /tmp/node.tar.gz -C /usr/local --strip-components=1
+    - case "$(node -v)" in v24.*) ;; *) echo "Expected Node 24, got $(node -v)"; exit 1 ;; esac
+    - corepack enable
+    - yarn install
+    - ./node_modules/.bin/playwright install --with-deps chromium
+    # A fresh Drupal CMS with this module from a path repository.
+    - composer create-project "$SITE_PACKAGE" $_BUILD_DIR --no-interaction --no-progress --no-install --no-scripts
+    - cd $_BUILD_DIR
+    - composer config minimum-stability dev
+    - composer config prefer-stable true
+    - composer config allow-plugins true -n
+    - composer config repositories.avatar_space '{"type":"path","url":"'"$CI_PROJECT_DIR"'","options":{"symlink":true}}'
+    # The Avatar module draws the guide of the spaces: from its 1.0.x branch
+    # until it has a release.
+    - git clone --depth 1 -b 1.0.x https://git.drupalcode.org/project/avatar.git /tmp/avatar
+    - composer config repositories.avatar '{"type":"path","url":"/tmp/avatar","options":{"symlink":false}}'
+    - composer require "drupal/avatar_space:*@dev" "drupal/avatar:*@dev" drush/drush "twig/twig:<3.30" --with-all-dependencies --no-interaction --no-progress
+    # The avatar's 3D libraries from the site itself, in /libraries: the
+    # suite blocks requests to other hosts (CDNs too) to keep runs hermetic.
+    - mkdir -p web/libraries/three web/libraries/three-vrm
+    - curl -fsSL "https://registry.npmjs.org/three/-/three-${THREE_VERSION}.tgz" | tar -xz -C web/libraries/three --strip-components=1
+    - curl -fsSL "https://registry.npmjs.org/@pixiv/three-vrm/-/three-vrm-${THREE_VRM_VERSION}.tgz" | tar -xz -C web/libraries/three-vrm --strip-components=1
+    - mkdir -pv $_BUILD_DIR/web/sites/default/files $_BUILD_DIR/web/sites/simpletest
+    - chmod -R 777 $_BUILD_DIR/web/sites/default/files $_BUILD_DIR/web/sites/simpletest
+    - rm -rf /var/www/html && ln -s $_BUILD_DIR/web /var/www/html
+    - chown -R www-data:www-data $_BUILD_DIR
+    - service apache2 start
+    - export SIMPLETEST_DB=mysql://$MYSQL_USER:$MYSQL_PASSWORD@database/$MYSQL_DATABASE
+    # The accounts get random passwords, kept in this job's environment only.
+    - export DRUPAL_ADMIN_USER=webmaster SPACE_STAFF_USER=space_staff SPACE_STUDENT_USER=space_student DRUPAL_AUTHENTICATED_USER=authenticated_user
+    - export DRUPAL_ADMIN_PASS=$(openssl rand -hex 12) SPACE_STAFF_PASS=$(openssl rand -hex 12) SPACE_STUDENT_PASS=$(openssl rand -hex 12) DRUPAL_AUTHENTICATED_PASS=$(openssl rand -hex 12)
+    - $DRUSH_BIN --root=$_BUILD_DIR/web site:install $INSTALL_PROFILE --db-url=$SIMPLETEST_DB --account-name=webmaster --account-pass="$DRUPAL_ADMIN_PASS" --account-mail=webmaster@example.test --site-name="Avatar Space" -y | grep -viE "pass|/user/reset"
+    # The Drupal CMS installer names the first account itself: make it the
+    # webmaster of the suite, with the password from this job's environment.
+    - $DRUSH_BIN --root=$_BUILD_DIR/web php:eval '$u = \Drupal\user\Entity\User::load(1); $u->setUsername("webmaster"); $u->setEmail("webmaster@example.test"); $u->setPassword(getenv("DRUPAL_ADMIN_PASS")); $u->activate(); $u->save();'
+    - $DRUSH_BIN --root=$_BUILD_DIR/web recipe "$CI_PROJECT_DIR/tests/recipes/avatar_space_test" -y
+    - $DRUSH_BIN --root=$_BUILD_DIR/web user:create space_staff --mail=space_staff@example.test --password="$SPACE_STAFF_PASS"
+    - $DRUSH_BIN --root=$_BUILD_DIR/web user:role:add space_test_staff space_staff
+    - $DRUSH_BIN --root=$_BUILD_DIR/web user:create space_student --mail=space_student@example.test --password="$SPACE_STUDENT_PASS"
+    - $DRUSH_BIN --root=$_BUILD_DIR/web user:create authenticated_user --mail=authenticated_user@example.test --password="$DRUPAL_AUTHENTICATED_PASS"
+    - $DRUSH_BIN --root=$_BUILD_DIR/web php:script "$CI_PROJECT_DIR/tests/fixtures/people.php"
+    # A module with content access grants that comes after the site is
+    # installed asks for a rebuild of the content permissions: until then
+    # every page stays open.
+    - $DRUSH_BIN --root=$_BUILD_DIR/web php:eval '\Drupal::service(\Drupal\node\NodeAccessRebuild::class)->rebuild();'
+    # Cron applies the "top_toolbar" setting of the fixtures: Navigation gives
+    # way to the toolbar. The cache rebuild after it is needed: the cron run
+    # that swaps the modules leaves the old list of modules in the caches.
+    - $DRUSH_BIN --root=$_BUILD_DIR/web cron
+    - $DRUSH_BIN --root=$_BUILD_DIR/web cache:rebuild
+  script:
+    - cd "$CI_PROJECT_DIR"
+    - yarn test
+
+'functional-testing (Drupal CMS)':
+  extends: .functional-testing
