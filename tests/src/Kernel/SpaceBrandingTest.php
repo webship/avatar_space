@@ -120,7 +120,7 @@ final class SpaceBrandingTest extends KernelTestBase {
       $this->fail('The action took a value that is not a space.');
     }
     catch (ConfigActionException $exception) {
-      $this->assertStringContainsString('is not a space: use one of family, school, university, company, organization, club, clinic.', $exception->getMessage());
+      $this->assertStringContainsString('is not a space: use one of family, school, university, company, organization, club, clinic, dev, test.', $exception->getMessage());
     }
     $this->assertTrue($this->config('gin.settings')->isNew());
   }

@@ -65,6 +65,20 @@ final class SpaceBrands {
       'primary' => '#075985',
       'hover' => '#0c4a6e',
     ],
+    'dev' => [
+      'label' => 'Dev Space',
+      'logo' => 'dev.svg',
+      'login' => 'login-dev.jpg',
+      'primary' => '#3730a3',
+      'hover' => '#312e81',
+    ],
+    'test' => [
+      'label' => 'Test Space',
+      'logo' => 'test.svg',
+      'login' => 'login-test.jpg',
+      'primary' => '#9d174d',
+      'hover' => '#831843',
+    ],
   ];
 
   /**

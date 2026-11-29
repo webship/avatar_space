@@ -27,6 +27,8 @@ final class SpaceBrandsTest extends UnitTestCase {
       'organization' => ['organization', 'Organization Space'],
       'club' => ['club', 'Club Space'],
       'clinic' => ['clinic', 'Clinic Space'],
+      'dev' => ['dev', 'Dev Space'],
+      'test' => ['test', 'Test Space'],
     ];
   }
 
