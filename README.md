@@ -37,7 +37,7 @@ types), `account_field` (the field that links a person to their account,
 
 ## The guide of the spaces
 
-The Explainer: a warm, round cartoon professor with a wild gray mane, a beard,
+The Explainer: a warm, round cartoon professor with a silver mane and beard, gold glasses, a bow tie,
 a cardigan and a big graduation cap he can take off, for the School,
 University, Company and Organization spaces. Avatars name him
 `avatar_space:explainer` as their model and picture (the Avatar module finds
