@@ -30,7 +30,7 @@ feature starts with a log in.
 - `02-01-01-avatar-space-private-people`: a student's page is for the staff
   and for the student; others get "Access denied".
 - `03-01-01-avatar-space-guide`: an avatar whose model and picture are
-  `avatar_space:explainer` shows the guide of the spaces, drawn in 3D.
+  `explainer` (the Avatar module's character) shows the guide of the spaces, drawn in 3D.
 
 ### On a site of your own
 

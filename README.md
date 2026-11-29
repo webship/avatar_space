@@ -59,17 +59,12 @@ colors, a soft pattern of its icon, its name and its guide waving.
 
 ## The guide of the spaces
 
-The Explainer: a warm, round cartoon professor with wild white hair and a white moustache, gold glasses, a bow tie,
-a cardigan and a big graduation cap he can take off, for the School,
-University, Company and Organization spaces. Avatars name him
-`avatar_space:explainer` as their model and picture (the Avatar module finds
-`models/explainer.vrm`, `images/explainer.png` and
-`images/explainer-face.png` here). His definition is `tools/explainer.json`;
-rebuild him with the Avatar module's character builder:
-
-```bash
-node ../avatar/tools/build-character.mjs tools/explainer.json --out models
-```
+The guides of the spaces are characters of the
+[Avatar](https://www.drupal.org/project/avatar) module: The Explainer (a round,
+wise professor with wild white hair, a white moustache and a big graduation
+cap) for the School, University, Company, Organization and Test spaces, Coach
+for Club Space, Nurse for Clinic Space, the Druplicon for Dev Space and Family
+Space. Avatar Space keeps each space's brand: its logo, colors and log-in page.
 
 ## Tests
 
@@ -82,7 +77,7 @@ node ../avatar/tools/build-character.mjs tools/explainer.json --out models
   Cucumber, on Drupal CMS. It logs in as a webmaster, a member of staff, a
   student and an account without a role, and checks the logo and colors of a
   space in Gin, the main menu as tabs, the private pages of students, and an
-  avatar that is the guide of the spaces (`avatar_space:explainer`) drawn in
+  avatar that is the guide of the spaces (`explainer`) drawn in
   3D.
 
 GitLab CI runs both on every merge request, next to PHPCS, PHPStan, cspell,

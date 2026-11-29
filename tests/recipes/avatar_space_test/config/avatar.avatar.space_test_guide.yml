@@ -6,8 +6,8 @@ label: 'Space test guide'
 description: 'The guide of the spaces, for the Avatar Space acceptance suite.'
 persona: 'You are the guide of a space, a kindly professor in a big graduation cap. You answer in short, friendly sentences.'
 greeting: 'Good day! I am the guide of this space.'
-model: 'avatar_space:explainer'
-picture: 'avatar_space:explainer'
+model: explainer
+picture: explainer
 voice:
   langcode: en
   name: ''

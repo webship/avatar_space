@@ -70,11 +70,11 @@ Then(/^the page should have the CSS variable "(--[^"]*)" with the value "([^"]*)
 
 /**
  * Assert the model or the picture the page gives an avatar's stage: the end
- * of its address, so "avatar_space:explainer" is this module's own file.
+ * of its address, so "explainer" is the Avatar module's own file.
  *
- * Example #1: Then the avatar "space_test_guide" should have the model "/avatar_space/models/explainer.vrm"
- * Example #2: And the avatar "space_test_guide" should have the picture "/avatar_space/images/explainer.png"
- * Example #3: Then the avatar "space_test_guide" should have the icon "/avatar_space/images/explainer-face.png"
+ * Example #1: Then the avatar "space_test_guide" should have the model "/avatar/models/explainer.vrm"
+ * Example #2: And the avatar "space_test_guide" should have the picture "/avatar/images/explainer.png"
+ * Example #3: Then the avatar "space_test_guide" should have the icon "/avatar/images/explainer-face.png"
  * Example #4: And the avatar "university_guide" should have the model "/models/explainer.vrm"
  * Example #5: Then the avatar "school_guide" should have the picture "/images/explainer.png"
  */
