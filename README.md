@@ -69,11 +69,11 @@ colors, a soft pattern of its icon, its name and its guide waving.
 ## The guide of the spaces
 
 The guides of the spaces are characters of the
-[Avatar](https://www.drupal.org/project/avatar) module: The Explainer (a round,
-wise professor with wild white hair, a white moustache and a big graduation
-cap) for the School, University, Company and Organization spaces, Cora for
-Family Space, Coach for Club Space, Nurse for Clinic Space, Inspector (with his
-magnifying glass) for Test Space and the Druplicon for Dev Space. Avatar Space keeps each space's brand: its logo, colors and log-in page.
+[Avatar](https://www.drupal.org/project/avatar) module: Lulu, a round pink
+friend for everyone, dressed for each space (Lulu for Family Space, Lulu at
+school, at university with a graduation cap, at work, the volunteer, the
+coach, the nurse and the inspector with a magnifying glass for the other
+spaces), and the Druplicon for Dev Space. Avatar Space keeps each space's brand: its logo, colors and log-in page.
 
 ## Tests
 
@@ -86,7 +86,7 @@ magnifying glass) for Test Space and the Druplicon for Dev Space. Avatar Space k
   Cucumber, on Drupal CMS. It logs in as a webmaster, a member of staff, a
   student and an account without a role, and checks the logo and colors of a
   space in Gin, the main menu as tabs, the private pages of students, and an
-  avatar that is the guide of the spaces (`explainer`) drawn in
+  avatar that is a guide of the spaces (`lulu_university`) drawn in
   3D.
 
 GitLab CI runs both on every merge request, next to PHPCS, PHPStan, cspell,
