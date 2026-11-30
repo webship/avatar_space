@@ -71,9 +71,9 @@ colors, a soft pattern of its icon, its name and its guide waving.
 The guides of the spaces are characters of the
 [Avatar](https://www.drupal.org/project/avatar) module: The Explainer (a round,
 wise professor with wild white hair, a white moustache and a big graduation
-cap) for the School, University, Company, Organization and Test spaces, Coach
-for Club Space, Nurse for Clinic Space, the Druplicon for Dev Space and Family
-Space. Avatar Space keeps each space's brand: its logo, colors and log-in page.
+cap) for the School, University, Company and Organization spaces, Cora for
+Family Space, Coach for Club Space, Nurse for Clinic Space, Inspector (with his
+magnifying glass) for Test Space and the Druplicon for Dev Space. Avatar Space keeps each space's brand: its logo, colors and log-in page.
 
 ## Tests
 
