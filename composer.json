@@ -6,5 +6,11 @@
     "homepage": "https://www.drupal.org/project/avatar_space",
     "require": {
         "drupal/core": "^11.4 || ^12"
+    },
+    "require-dev": {
+        "drupal/webdashboard": "^1.0"
+    },
+    "suggest": {
+        "drupal/webdashboard": "The Space cards dashboard item: the space at a glance."
     }
 }

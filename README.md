@@ -51,6 +51,15 @@ avatar_space.settings:
 Applying another space installs Navigation again; with `top_toolbar` on,
 the next cron run gives the top toolbar back.
 
+## Space cards
+
+With [Web Dashboard](https://www.drupal.org/project/webdashboard), the
+*Space cards* dashboard item shows the space at a glance: a card for each kind
+of content, with its icon in the space's color, what it is for, and how many
+of them the person may see, which opens its list. Only what the person may
+see is counted. Its settings list the content types, in order, with the path
+of each list (`homework | /homework`).
+
 ## The log-in page
 
 The `brandSpace` config action also gives Gin Login the space's icon as its

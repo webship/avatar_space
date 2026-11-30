@@ -16,3 +16,8 @@ clubmember
 clubbooking
 clinicpatient
 teammember
+webdashboard
+testrun
+testplan
+aeiou
+clinicappointment

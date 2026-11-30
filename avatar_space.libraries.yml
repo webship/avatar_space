@@ -2,3 +2,7 @@ space:
   css:
     theme:
       css/space.css: {}
+cards:
+  css:
+    component:
+      css/space-cards.css: {}
