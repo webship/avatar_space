@@ -27,6 +27,15 @@ chatbot (see [Avatar](https://www.drupal.org/project/avatar) and
   and what an avatar tells all follow the same rule. A site that gets this
   module after its installation rebuilds its content permissions once, as
   Drupal asks: until then every page stays open.
+- **The spaces' characters**: a boy and a girl built on the Druplicon for
+  each space, in `models/` and `images/`: at home, at school (a pencil and a
+  book), at university (**Professor Drop**, a big graduation cap), at work (a
+  bow tie), the volunteer (a pin), the coach (a sports cap and a whistle), the
+  nurse (a nurse's cap with a plus) and the inspector (a detective hat and a
+  magnifying glass). An avatar uses one as `avatar_space:drop_<space>` or
+  `avatar_space:drop_<space>_girl`; each space's guide offers both. They are
+  built with the Avatar module's builder: `node
+  ../avatar/tools/build-friends.mjs --out models drop_<space>`.
 - **Tabs**: in Gin, a space's main menu shows as tabs in the space's color.
 
 ## Settings
@@ -86,8 +95,8 @@ spaces), and the Druplicon for Dev Space. Avatar Space keeps each space's brand:
   Cucumber, on Drupal CMS. It logs in as a webmaster, a member of staff, a
   student and an account without a role, and checks the logo and colors of a
   space in Gin, the main menu as tabs, the private pages of students, and an
-  avatar that is a guide of the spaces (`lulu_university`) drawn in
-  3D.
+  avatar that is the University Space guide (`avatar_space:drop_university`)
+  drawn in 3D.
 
 GitLab CI runs both on every merge request, next to PHPCS, PHPStan, cspell,
 ESLint and Stylelint. How to run them yourself: [tests/README.md](tests/README.md).
