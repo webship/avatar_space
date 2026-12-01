@@ -73,16 +73,18 @@ of each list (`homework | /homework`).
 
 The `brandSpace` config action also gives Gin Login the space's icon as its
 logo and its own log-in image (`images/login-<space>.jpg`): the space's
-colors, a soft pattern of its icon, its name and its guide waving.
+colors, a soft pattern of its icon, its name, and its boy and girl waving.
 
 ## The guide of the spaces
 
-The guides of the spaces are characters of the
-[Avatar](https://www.drupal.org/project/avatar) module: Lulu, a round pink
-friend for everyone, dressed for each space (Lulu for Family Space, Lulu at
-school, at university with a graduation cap, at work, the volunteer, the
-coach, the nurse and the inspector with a magnifying glass for the other
-spaces), and the Druplicon for Dev Space. Avatar Space keeps each space's brand: its logo, colors and log-in page.
+The guide of each space is its own drop, a friend of the Druplicon built
+with the [Avatar](https://www.drupal.org/project/avatar) module's builder and
+shipped here as a boy and a girl (see *The spaces' characters* above): at
+home, at school, at university with a graduation cap, at work, the volunteer,
+the coach, the nurse and the inspector with a magnifying glass. Each person
+picks the boy or the girl in the guide's *Avatar and voice* menu. Dev Space has
+the Druplicon and the Pink Druplicon of the Avatar module. Each log-in page
+shows the space's boy and girl waving. Avatar Space keeps each space's brand: its logo, colors and log-in page.
 
 ## Tests
 

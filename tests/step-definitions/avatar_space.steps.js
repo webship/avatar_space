@@ -70,13 +70,13 @@ Then(/^the page should have the CSS variable "(--[^"]*)" with the value "([^"]*)
 
 /**
  * Assert the model or the picture the page gives an avatar's stage: the end
- * of its address, so "lulu_university" is the Avatar module's own file.
+ * of its address, so "drop_university" is a file of Avatar Space.
  *
- * Example #1: Then the avatar "space_test_guide" should have the model "/avatar/models/lulu_university.vrm"
- * Example #2: And the avatar "space_test_guide" should have the picture "/avatar/images/lulu_university.png"
- * Example #3: Then the avatar "space_test_guide" should have the icon "/avatar/images/lulu_university-face.png"
- * Example #4: And the avatar "university_guide" should have the model "/models/lulu_university.vrm"
- * Example #5: Then the avatar "school_guide" should have the picture "/images/lulu_university.png"
+ * Example #1: Then the avatar "space_test_guide" should have the model "/avatar_space/models/drop_university.vrm"
+ * Example #2: And the avatar "space_test_guide" should have the picture "/avatar_space/images/drop_university.png"
+ * Example #3: Then the avatar "space_test_guide" should have the icon "/avatar_space/images/drop_university-face.png"
+ * Example #4: And the avatar "university_guide" should have the model "/models/drop_university.vrm"
+ * Example #5: Then the avatar "school_guide" should have the picture "/images/drop_university.png"
  */
 Then(/^the avatar "([^"]*)" should have the (model|picture|icon) "([^"]*)"$/, async function (id, kind, ending) {
   const address = await this.page.evaluate(([avatarId, key]) => {
