@@ -3,6 +3,7 @@ clinicappointment
 clinicpatient
 clubbooking
 clubmember
+deepchat
 Huda
 infobars
 Lina
