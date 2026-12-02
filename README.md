@@ -27,7 +27,7 @@ chatbot (see [Avatar](https://www.drupal.org/project/avatar) and
   and what an avatar tells all follow the same rule. A site that gets this
   module after its installation rebuilds its content permissions once, as
   Drupal asks: until then every page stays open.
-- **The spaces' characters**: a boy and a girl built on the Druplicon for
+- **The spaces' characters**: a male and a female built on the Druplicon for
   each space, in `models/` and `images/`: at home, at school (a pencil and a
   book), at university (**Professor Drop**, a big graduation cap), at work (a
   bow tie), the volunteer (a pin), the coach (a sports cap and a whistle), the
@@ -73,18 +73,19 @@ of each list (`homework | /homework`).
 
 The `brandSpace` config action also gives Gin Login the space's icon as its
 logo and its own log-in image (`images/login-<space>.jpg`): the space's
-colors, a soft pattern of its icon, its name, and its boy and girl waving.
+light stage, a soft halo in its color, a faint pattern of its icon, its name,
+and its male avatar, big, waving.
 
 ## The guide of the spaces
 
 The guide of each space is its own drop, a friend of the Druplicon built
 with the [Avatar](https://www.drupal.org/project/avatar) module's builder and
-shipped here as a boy and a girl (see *The spaces' characters* above): at
+shipped here as a male and a female (see *The spaces' characters* above): at
 home, at school, at university with a graduation cap, at work, the volunteer,
 the coach, the nurse and the inspector with a magnifying glass. Each person
-picks the boy or the girl in the guide's *Avatar and voice* menu. Dev Space has
+picks the male or the female in the guide's *Avatar and voice* menu. Dev Space has
 the Druplicon and the Pink Druplicon of the Avatar module. Each log-in page
-shows the space's boy and girl waving. Avatar Space keeps each space's brand: its logo, colors and log-in page.
+shows the space's male avatar waving. Avatar Space keeps each space's brand: its logo, colors and log-in page.
 
 ## Tests
 

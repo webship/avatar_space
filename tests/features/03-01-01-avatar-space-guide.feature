@@ -6,7 +6,7 @@ Feature: The guide of the spaces is an avatar's character
   The avatar of the test fixtures names "avatar_space:drop_university", the
   University Space guide, as its model and its picture: Avatar Space ships its
   models/drop_university.vrm, images/drop_university.png and
-  images/drop_university-face.png, a boy and a girl for each space.
+  images/drop_university-face.png, a male and a female for each space.
 
   Background:
     Given I am a logged in user with the "Space staff" user
@@ -38,7 +38,7 @@ Feature: The guide of the spaces is an avatar's character
     When I go to "/modules/contrib/avatar_space/images/drop_university-face.png"
     Then the response status code should be 200
 
-  Scenario Outline: Each space has its boy and its girl
+  Scenario Outline: Each space has its male and its female
     When I go to "/modules/contrib/avatar_space/images/drop_<space>-face.png"
     Then the response status code should be 200
     When I go to "/modules/contrib/avatar_space/images/drop_<space>_girl-face.png"
