@@ -145,7 +145,10 @@ eslint:
     # The accounts get random passwords, kept in this job's environment only.
     - export DRUPAL_ADMIN_USER=webmaster SPACE_STAFF_USER=space_staff SPACE_STUDENT_USER=space_student DRUPAL_AUTHENTICATED_USER=authenticated_user
     - export DRUPAL_ADMIN_PASS=$(openssl rand -hex 12) SPACE_STAFF_PASS=$(openssl rand -hex 12) SPACE_STUDENT_PASS=$(openssl rand -hex 12) DRUPAL_AUTHENTICATED_PASS=$(openssl rand -hex 12)
-    - php $_BUILD_DIR/vendor/bin/dr install $INSTALL_PROFILE --site-name="Avatar Space" --password="$DRUPAL_ADMIN_PASS" -n | grep -viE "pass|/user/reset"
+    # Drush 15 gives its commands to Drupal's `dr`; take it whatever Drush the build resolved.
+    - composer --working-dir=$_BUILD_DIR require --dev --update-with-all-dependencies --no-interaction --no-progress "drush/drush:^15@RC"
+    # `dr install` prints the password of the first account: keep it out of the log.
+    - set -o pipefail && php $_BUILD_DIR/vendor/bin/dr install $INSTALL_PROFILE --site-name="Avatar Space" --password="$DRUPAL_ADMIN_PASS" -n | grep -viE "pass|/user/reset"
     # The Drupal CMS installer names the first account itself: make it the
     # webmaster of the suite, with the password from this job's environment.
     - php $_BUILD_DIR/vendor/bin/dr php:eval '$u = \Drupal\user\Entity\User::load(1); $u->setUsername("webmaster"); $u->setEmail("webmaster@example.test"); $u->setPassword(getenv("DRUPAL_ADMIN_PASS")); $u->activate(); $u->save();'
