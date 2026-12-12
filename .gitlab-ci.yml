@@ -134,7 +134,9 @@ eslint:
     # until it has a release.
     - git clone --depth 1 -b 1.0.x https://git.drupalcode.org/project/avatar.git /tmp/avatar
     - composer config repositories.avatar '{"type":"path","url":"/tmp/avatar","options":{"symlink":false}}'
-    - composer require "drupal/avatar_space:*@dev" "drupal/avatar:*@dev" drush/drush "twig/twig:<3.30" --with-all-dependencies --no-interaction --no-progress
+    # drupal_cms_installer (Drupal CMS 2.3) is not compatible with Drupal 11.5 yet,
+    # which minimum-stability dev now resolves: stay on Drupal 11.4 for now.
+    - composer require "drupal/avatar_space:*@dev" "drupal/avatar:*@dev" drush/drush "drupal/core-recommended:~11.4.0" "twig/twig:<3.30" --with-all-dependencies --no-interaction --no-progress
     # The avatar's 3D libraries from the site itself, in /libraries: the
     # suite blocks requests to other hosts (CDNs too) to keep runs hermetic.
     - mkdir -p web/libraries/three web/libraries/three-vrm
