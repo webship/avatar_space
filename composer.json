@@ -4,6 +4,12 @@
     "type": "drupal-module",
     "license": "GPL-2.0-or-later",
     "homepage": "https://www.drupal.org/project/avatar_space",
+    "funding": [
+        {
+            "type": "other",
+            "url": "https://webship.co/sponsor"
+        }
+    ],
     "require": {
         "drupal/core": "^11.4 || ^12"
     },

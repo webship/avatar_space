@@ -103,3 +103,7 @@ shows the space's male avatar waving. Avatar Space keeps each space's brand: its
 
 GitLab CI runs both on every merge request, next to PHPCS, PHPStan, cspell,
 ESLint and Stylelint. How to run them yourself: [tests/README.md](tests/README.md).
+
+## Sponsor
+
+This project is free and open source. If it helps your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps the Webship projects working with every new Drupal release.
