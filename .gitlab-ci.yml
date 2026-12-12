@@ -175,3 +175,9 @@ eslint:
 
 'functional-testing (Drupal CMS)':
   extends: .functional-testing
+
+# Up to Drupal 11.4 the CI templates kept deprecations from failing a test; from
+# 11.5 they fail it. Keep the earlier behaviour.
+phpunit:
+  variables:
+    _PHPUNIT_EXTRA: "--suppress-deprecations"
