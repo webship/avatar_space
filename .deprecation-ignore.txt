@@ -1,3 +1,0 @@
-# Patterns of deprecations the phpunit job ignores. See https://www.drupal.org/node/3285162.
-# Drupal 11.5 deprecates Toolbar; the site template still offers it (top_toolbar).
-%The module 'toolbar' is deprecated%
