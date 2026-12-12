@@ -93,7 +93,10 @@ eslint:
     FORCE_COLOR: "1"
     WEBSHIP_REPORT_DISABLE: "1"
     _BUILD_DIR: "/tmp/site-build"
-    SITE_PACKAGE: "drupal/cms:^2"
+    # Drupal CMS 2.3 needs Drupal 11.5, and Drupal 11.5 needs Twig >= 3.31,
+    # which the Twig pin above rules out: the build fell back to 11.5.0-beta1,
+    # which drupal_cms_installer refuses. Build from Drupal CMS 2.2 (Drupal 11.4).
+    SITE_PACKAGE: "drupal/cms:~2.2.0"
     # The versions the Avatar module's AvatarBuilder maps.
     THREE_VERSION: "0.185.1"
     THREE_VRM_VERSION: "3.5.5"
@@ -134,9 +137,7 @@ eslint:
     # until it has a release.
     - git clone --depth 1 -b 1.0.x https://git.drupalcode.org/project/avatar.git /tmp/avatar
     - composer config repositories.avatar '{"type":"path","url":"/tmp/avatar","options":{"symlink":false}}'
-    # drupal_cms_installer (Drupal CMS 2.3) is not compatible with Drupal 11.5 yet,
-    # which minimum-stability dev now resolves: stay on Drupal 11.4 for now.
-    - composer require "drupal/avatar_space:*@dev" "drupal/avatar:*@dev" drush/drush "drupal/core-recommended:~11.4.0" "twig/twig:<3.30" --with-all-dependencies --no-interaction --no-progress
+    - composer require "drupal/avatar_space:*@dev" "drupal/avatar:*@dev" drush/drush "twig/twig:<3.30" --with-all-dependencies --no-interaction --no-progress
     # The avatar's 3D libraries from the site itself, in /libraries: the
     # suite blocks requests to other hosts (CDNs too) to keep runs hermetic.
     - mkdir -p web/libraries/three web/libraries/three-vrm
