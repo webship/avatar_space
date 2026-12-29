@@ -15,7 +15,7 @@ use Drupal\node\NodeAccessRebuild;
  * Finishes a space's setup: the toolbar at the top, the content permissions.
  *
  * Apart from the other hooks: the module installer it needs cannot be built in
- * the middle of the Drupal CMS installer, only once it has finished.
+ * the middle of an installer, only once it has finished.
  */
 final class SpaceSetupHooks {
 
@@ -23,6 +23,17 @@ final class SpaceSetupHooks {
    * The state key holding the admin bar the space has now.
    */
   public const STATE_KEY = 'avatar_space.top_toolbar';
+
+  /**
+   * The installers that uninstall themselves as their last step.
+   *
+   * The Webship installer of the drupal/website project template does.
+   * Drupal core's installer, which installs a site straight from a site
+   * template, leaves nothing to uninstall: there the first cron run gives
+   * the space its toolbar, and RecipeAppliedSubscriber builds the content
+   * permissions.
+   */
+  public const INSTALLERS = ['webship'];
 
   /**
    * Constructs the hooks.
@@ -38,14 +49,14 @@ final class SpaceSetupHooks {
   /**
    * Implements hook_modules_uninstalled().
    *
-   * The Drupal CMS installer uninstalls itself as its last step. The site is
+   * An installer that uninstalls itself does so as its last step. The site is
    * complete then, and modules can be swapped, which a recipe cannot do while
    * it installs a site: so a new space opens with its top toolbar, and with
    * its content permissions built.
    */
   #[Hook('modules_uninstalled')]
   public function modulesUninstalled(array $modules): void {
-    if (in_array('drupal_cms_installer', $modules, TRUE)) {
+    if (array_intersect(self::INSTALLERS, $modules)) {
       // Avatar Space keeps some people private with node access grants: the
       // new site's content gets its grants now, so nobody is asked to
       // rebuild the content permissions on day one. Before the toolbar: the
@@ -63,7 +74,8 @@ final class SpaceSetupHooks {
    * Implements hook_cron().
    *
    * Applies a change of the "top_toolbar" setting, and the setting itself on
-   * a site that got it some other way than through the Drupal CMS installer.
+   * a site that got it some other way than through an installer that
+   * uninstalls itself, such as Drupal core's installer.
    */
   #[Hook('cron')]
   public function cron(): void {

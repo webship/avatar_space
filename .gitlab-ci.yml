@@ -5,8 +5,9 @@
 # DrupalPractice, PHPStan, PHPUnit, cspell, ESLint and Stylelint. See
 # https://project.pages.drupalcode.org/gitlab_templates/
 #
-# On top of them, 'functional-testing (Drupal CMS)' builds a fresh Drupal CMS
-# with this module from a Composer path repository (and Avatar from its 1.0.x
+# On top of them, 'functional-testing (Drupal core)' builds a fresh Drupal
+# core (drupal/recommended-project, the Standard profile) with Gin and this
+# module from a Composer path repository (and Avatar from its 1.0.x
 # branch until it has a release), creates the test accounts with random
 # passwords, applies tests/recipes/avatar_space_test, makes the people of
 # tests/fixtures/people.php and runs the webship-js acceptance suite
@@ -90,11 +91,11 @@ eslint:
     FORCE_COLOR: "1"
     WEBSHIP_REPORT_DISABLE: "1"
     _BUILD_DIR: "/tmp/site-build"
-    SITE_PACKAGE: "drupal/cms:^2"
+    SITE_PACKAGE: "drupal/recommended-project:^11.4"
     # The versions the Avatar module's AvatarBuilder maps.
     THREE_VERSION: "0.185.1"
     THREE_VRM_VERSION: "3.5.5"
-    INSTALL_PROFILE: "drupal_cms_installer"
+    INSTALL_PROFILE: "standard"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: on_success
@@ -119,7 +120,8 @@ eslint:
     - corepack enable
     - yarn install
     - ./node_modules/.bin/playwright install --with-deps chromium
-    # A fresh Drupal CMS with this module from a path repository.
+    # A fresh Drupal core with this module from a path repository, and Gin,
+    # the theme of the spaces.
     - composer create-project "$SITE_PACKAGE" $_BUILD_DIR --no-interaction --no-progress --no-install --no-scripts
     - cd $_BUILD_DIR
     - composer config minimum-stability dev
@@ -130,7 +132,7 @@ eslint:
     # until it has a release.
     - git clone --depth 1 -b 1.0.x https://git.drupalcode.org/project/avatar.git /tmp/avatar
     - composer config repositories.avatar '{"type":"path","url":"/tmp/avatar","options":{"symlink":false}}'
-    - composer require "drupal/avatar_space:*@dev" "drupal/avatar:*@dev" drush/drush --with-all-dependencies --no-interaction --no-progress
+    - composer require "drupal/avatar_space:*@dev" "drupal/avatar:*@dev" "drupal/gin:^5" "drupal/gin_login:^2.1" "drush/drush:^13.7" --with-all-dependencies --no-interaction --no-progress
     # The avatar's 3D libraries from the site itself, in /libraries: the
     # suite blocks requests to other hosts (CDNs too) to keep runs hermetic.
     - mkdir -p web/libraries/three web/libraries/three-vrm
@@ -145,35 +147,30 @@ eslint:
     # The accounts get random passwords, kept in this job's environment only.
     - export DRUPAL_ADMIN_USER=webmaster SPACE_STAFF_USER=space_staff SPACE_STUDENT_USER=space_student DRUPAL_AUTHENTICATED_USER=authenticated_user
     - export DRUPAL_ADMIN_PASS=$(openssl rand -hex 12) SPACE_STAFF_PASS=$(openssl rand -hex 12) SPACE_STUDENT_PASS=$(openssl rand -hex 12) DRUPAL_AUTHENTICATED_PASS=$(openssl rand -hex 12)
-    # Drush 15 gives its commands to Drupal's `dr`; take it whatever Drush the build resolved.
-    - composer --working-dir=$_BUILD_DIR require --dev --update-with-all-dependencies --no-interaction --no-progress "drush/drush:^15@RC"
-    # `dr install` prints the password of the first account: keep it out of the log.
-    - set -o pipefail && php $_BUILD_DIR/vendor/bin/dr install $INSTALL_PROFILE --site-name="Avatar Space" --password="$DRUPAL_ADMIN_PASS" -n | grep -viE "pass|/user/reset"
-    # The Drupal CMS installer names the first account itself: make it the
-    # webmaster of the suite, with the password from this job's environment.
-    - php $_BUILD_DIR/vendor/bin/dr php:eval '$u = \Drupal\user\Entity\User::load(1); $u->setUsername("webmaster"); $u->setEmail("webmaster@example.test"); $u->setPassword(getenv("DRUPAL_ADMIN_PASS")); $u->activate(); $u->save();'
-    - php $_BUILD_DIR/vendor/bin/dr recipe:apply "$CI_PROJECT_DIR/tests/recipes/avatar_space_test" -n
-    - php $_BUILD_DIR/vendor/bin/dr user:create space_staff --mail=space_staff@example.test --password="$SPACE_STAFF_PASS"
-    - php $_BUILD_DIR/vendor/bin/dr user:role:add space_test_staff space_staff
-    - php $_BUILD_DIR/vendor/bin/dr user:create space_student --mail=space_student@example.test --password="$SPACE_STUDENT_PASS"
-    - php $_BUILD_DIR/vendor/bin/dr user:create authenticated_user --mail=authenticated_user@example.test --password="$DRUPAL_AUTHENTICATED_PASS"
-    - php $_BUILD_DIR/vendor/bin/dr php:script "$CI_PROJECT_DIR/tests/fixtures/people.php"
+    # Drupal core's installer, with the Standard profile.
+    - set -o pipefail && $_BUILD_DIR/vendor/bin/drush site:install $INSTALL_PROFILE --db-url="$SIMPLETEST_DB" --site-name="Avatar Space" --account-name="$DRUPAL_ADMIN_USER" --account-mail=webmaster@example.test --account-pass="$DRUPAL_ADMIN_PASS" -y | grep -viE "pass|/user/reset"
+    - $_BUILD_DIR/vendor/bin/drush recipe "$CI_PROJECT_DIR/tests/recipes/avatar_space_test" -y
+    - $_BUILD_DIR/vendor/bin/drush user:create space_staff --mail=space_staff@example.test --password="$SPACE_STAFF_PASS"
+    - $_BUILD_DIR/vendor/bin/drush user:role:add space_test_staff space_staff
+    - $_BUILD_DIR/vendor/bin/drush user:create space_student --mail=space_student@example.test --password="$SPACE_STUDENT_PASS"
+    - $_BUILD_DIR/vendor/bin/drush user:create authenticated_user --mail=authenticated_user@example.test --password="$DRUPAL_AUTHENTICATED_PASS"
+    - $_BUILD_DIR/vendor/bin/drush php:script "$CI_PROJECT_DIR/tests/fixtures/people.php"
     # A module with content access grants that comes after the site is
     # installed asks for a rebuild of the content permissions: until then
     # every page stays open.
-    - php $_BUILD_DIR/vendor/bin/dr php:eval '\Drupal::service(\Drupal\node\NodeAccessRebuild::class)->rebuild();'
+    - $_BUILD_DIR/vendor/bin/drush php:eval '\Drupal::service(\Drupal\node\NodeAccessRebuild::class)->rebuild();'
     # Cron applies the "top_toolbar" setting of the fixtures: Navigation gives
     # way to the toolbar. The cache rebuild after it is needed: the cron run
     # that swaps the modules leaves the old list of modules in the caches.
-    - php $_BUILD_DIR/vendor/bin/dr system:cron
-    - php $_BUILD_DIR/vendor/bin/dr cache:rebuild
-    # `dr install` builds a SQLite site: Apache must own its database file.
+    - $_BUILD_DIR/vendor/bin/drush core:cron
+    - $_BUILD_DIR/vendor/bin/drush cache:rebuild
+    # Apache owns the site's files.
     - chown -R www-data:www-data $_BUILD_DIR/web/sites
   script:
     - cd "$CI_PROJECT_DIR"
     - yarn test
 
-'functional-testing (Drupal CMS)':
+'functional-testing (Drupal core)':
   extends: .functional-testing
 
 # Up to Drupal 11.4 the CI templates kept deprecations from failing a test; from

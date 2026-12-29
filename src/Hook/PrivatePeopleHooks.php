@@ -13,7 +13,7 @@ use Drupal\node\NodeInterface;
  * People a space keeps private, such as the students of a school.
  *
  * Drupal builds this class whenever content is saved or its access is
- * checked, the Drupal CMS installer included: it needs nothing but the
+ * checked, an installer included: it needs nothing but the
  * configuration.
  */
 final class PrivatePeopleHooks {

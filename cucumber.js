@@ -1,5 +1,5 @@
 // The webship-js configuration of the Avatar Space module's acceptance suite, with
-// @webship-js/drupal-core-steps and @webship-js/drupal-cms-steps and the test
+// @webship-js/drupal-core-steps and the test
 // accounts. How to run it: tests/README.md.
 
 // A feature file, a scenario (file:line), a folder or a rerun file named on
@@ -40,7 +40,6 @@ module.exports = {
     require: [
       'node_modules/webship-js/tests/step-definitions/**/*.js',          // Webship-js core step definitions (auto HTML report on exit; disable: WEBSHIP_REPORT_DISABLE=1).
       'node_modules/@webship-js/drupal-core-steps/tests/step-definitions/**/*.js', // @webship-js/drupal-core-steps: the login by handle, access control, content, the site structure.
-      'node_modules/@webship-js/drupal-cms-steps/tests/step-definitions/**/*.js',  // @webship-js/drupal-cms-steps: the dashboard, site templates, the cookie consent, Drupal Canvas.
       'tests/step-definitions/**/*.js',                                  // This project's own steps.
     ],
     paths: featurePaths(),

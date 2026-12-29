@@ -49,7 +49,8 @@ foreach ($people as $title => [$type, $alias, $account]) {
   }
   $node = $node ?: Node::create(['type' => $type, 'title' => $title, 'uid' => 1]);
   $node->setPublished();
-  // Drupal CMS moderates new content types: a draft is not a published page.
+  // A site with an editorial workflow on these types: a draft is not a
+  // published page.
   if (\Drupal::hasService('content_moderation.moderation_information') && \Drupal::service('content_moderation.moderation_information')->isModeratedEntity($node)) {
     $node->set('moderation_state', 'published');
   }

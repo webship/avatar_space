@@ -12,7 +12,7 @@
     "test:dry": "node ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.js --dry-run"
   },
   "devDependencies": {
-    "@webship-js/drupal-cms-steps": "^2.2.5",
-    "webship-js": "^2.0.20"
+    "@webship-js/drupal-core-steps": "^2.3.3",
+    "webship-js": "^2.0.23"
   }
 }

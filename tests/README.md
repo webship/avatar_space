@@ -18,7 +18,7 @@ cd web
 ## Acceptance tests
 
 The webship-js suite of the Avatar Space module: Playwright and Cucumber, with
-`@webship-js/drupal-core-steps` and `@webship-js/drupal-cms-steps`. Every
+`@webship-js/drupal-core-steps`. Every
 feature starts with a log in.
 
 - `01-01-01-avatar-space-log-in`: each account logs in; the module, the
@@ -34,7 +34,7 @@ feature starts with a log in.
 
 ### On a site of your own
 
-1. A Drupal CMS site with this module and the
+1. A Drupal core site with this module, Gin and the
    [Avatar](https://www.drupal.org/project/avatar) module, three.js in
    `web/libraries/three` and three-vrm in `web/libraries/three-vrm`, and the
    test fixtures applied:
@@ -67,6 +67,6 @@ links again.
 
 ### In CI
 
-`functional-testing (Drupal CMS)` in `.gitlab-ci.yml` builds a fresh Drupal
-CMS with this module, creates the accounts with random passwords, applies the
+`functional-testing (Drupal core)` in `.gitlab-ci.yml` builds a fresh Drupal
+core with this module, creates the accounts with random passwords, applies the
 fixtures and runs `yarn test`.

@@ -81,7 +81,7 @@ final class SpaceSetupTest extends KernelTestBase {
   }
 
   /**
-   * A new space opens with its toolbar when the Drupal CMS installer is gone.
+   * A new space opens with its toolbar when the Webship installer is gone.
    */
   public function testTopToolbarAfterTheInstaller(): void {
     $this->setTopToolbar(TRUE);
@@ -93,7 +93,7 @@ final class SpaceSetupTest extends KernelTestBase {
     $this->assertTrue($this->has('navigation'));
 
     \Drupal::service(NodeAccessRebuild::class)->setNeedsRebuild();
-    \Drupal::moduleHandler()->invokeAll('modules_uninstalled', [['drupal_cms_installer'], FALSE]);
+    \Drupal::moduleHandler()->invokeAll('modules_uninstalled', [['webship'], FALSE]);
     $this->assertFalse($this->has('navigation'));
     $this->assertTrue($this->has('toolbar'));
     // The content permissions are built: nobody is asked to rebuild them.
@@ -107,7 +107,7 @@ final class SpaceSetupTest extends KernelTestBase {
     $this->assertFalse($this->has('node'));
     $this->setTopToolbar(TRUE);
 
-    \Drupal::moduleHandler()->invokeAll('modules_uninstalled', [['drupal_cms_installer'], FALSE]);
+    \Drupal::moduleHandler()->invokeAll('modules_uninstalled', [['webship'], FALSE]);
     $this->assertFalse($this->has('navigation'));
     $this->assertTrue($this->has('toolbar'));
   }

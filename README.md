@@ -1,6 +1,9 @@
 # Avatar Space
 
-The shared base of the Avatar Space site templates for Drupal CMS: Family,
+The shared base of the Avatar Space site templates for Drupal core and the
+[Website](https://www.drupal.org/project/website) project template
+(`drupal/website`); a space can also be chosen in the Drupal CMS
+installer: Family,
 School, University, Company and Organization Space. Each space is a private
 home on the web with an avatar, the face, voice and eyes of the Drupal AI
 chatbot (see [Avatar](https://www.drupal.org/project/avatar) and
@@ -15,9 +18,11 @@ chatbot (see [Avatar](https://www.drupal.org/project/avatar) and
 - **The toolbar at the top**: with `top_toolbar` on, the Navigation sidebar
   gives way to the toolbar, which Gin shows at the top, and the left of the
   page is the avatar's chat. A recipe cannot uninstall a module while it
-  installs a site, so the swap happens when the Drupal CMS installer has
-  finished (it uninstalls itself as its last step), or on cron, once per
-  change of the setting. Gin shows its toolbar at the top with its
+  installs a site, so the swap happens when the Webship installer of
+  Website has finished (it uninstalls itself as its last step), or on cron,
+  once per change of the setting. A site template also builds the content
+  permissions of the private people when it is applied, so a site that
+  Drupal core's installer installs from a space is ready at once. Gin shows its toolbar at the top with its
   `classic_toolbar` setting on `horizontal`, which a space's site template
   sets next to its colors.
 - **Private people**: `private_people` lists the content types of people a
@@ -92,10 +97,11 @@ shows the space's male avatar waving. Avatar Space keeps each space's brand: its
 - **Unit and kernel tests** (`tests/src`): the colors, logo and contrast of
   each space, the `brandSpace` config action on Gin and on a UI Skins theme,
   the tabs' library on Gin only, the toolbar at the top on cron and after the
-  Drupal CMS installer, and private people (pages, lists and grants).
+  Webship installer, the content permissions after a site template, and
+  private people (pages, lists and grants).
 - **Acceptance tests** (`tests/features`): a
   [webship-js](https://webship.co/docs/webship-js/2.0.x) suite, Playwright and
-  Cucumber, on Drupal CMS. It logs in as a webmaster, a member of staff, a
+  Cucumber, on Drupal core. It logs in as a webmaster, a member of staff, a
   student and an account without a role, and checks the logo and colors of a
   space in Gin, the main menu as tabs, the private pages of students, and an
   avatar that is the University Space guide (`avatar_space:drop_university`)
