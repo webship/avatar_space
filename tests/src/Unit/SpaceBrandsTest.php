@@ -61,7 +61,7 @@ final class SpaceBrandsTest extends UnitTestCase {
    * Links and buttons in a space's colors meet WCAG 2.2 AAA on white.
    */
   #[DataProvider('spaces')]
-  public function testContrast(string $space): void {
+  public function testContrast(string $space, string $label): void {
     foreach (['primary', 'hover'] as $color) {
       $contrast = 1.05 / (self::luminance(SpaceBrands::SPACES[$space][$color]) + 0.05);
       $this->assertGreaterThanOrEqual(7.0, $contrast, sprintf('The %s color of the %s space against white.', $color, $space));
@@ -72,7 +72,7 @@ final class SpaceBrandsTest extends UnitTestCase {
    * The UI Skins variables of a space: its colors, opaque, on :root.
    */
   #[DataProvider('spaces')]
-  public function testCssVariables(string $space): void {
+  public function testCssVariables(string $space, string $label): void {
     $brand = SpaceBrands::SPACES[$space];
     $variables = SpaceBrands::cssVariables($space);
     $this->assertSame([

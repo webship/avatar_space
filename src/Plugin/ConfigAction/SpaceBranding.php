@@ -17,10 +17,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 /**
  * Brands a theme for a space: its logo, favicon and colors.
  *
- * In a recipe, on a theme's settings: Gin gets its accent and focus colors,
- * a UI Skins theme such as UI Suite UIkit its design tokens.
+ * In a recipe, on a theme's settings: Default Admin (and Gin) get their
+ * accent and focus colors, and Navigation the space's logo; a UI Skins theme
+ * such as UI Suite UIkit gets its design tokens.
  * @code
- * gin.settings:
+ * default_admin.settings:
  *   brandSpace: family
  * @endcode
  */
@@ -64,8 +65,9 @@ final class SpaceBranding implements ConfigActionPluginInterface, ContainerFacto
       ->set('favicon.path', $logo)
       ->set('favicon.mimetype', 'image/svg+xml');
     $brand = SpaceBrands::SPACES[$space];
-    if ($configName === 'gin.settings') {
-      // Gin: its accent and focus colors.
+    if (in_array($configName, ['default_admin.settings', 'gin.settings'], TRUE)) {
+      // Default Admin, Drupal core's administration theme, and Gin before it:
+      // their accent and focus colors.
       $config->set('preset_accent_color', 'custom')
         ->set('accent_color', $brand['primary'])
         ->set('preset_focus_color', 'custom')
@@ -78,7 +80,16 @@ final class SpaceBranding implements ConfigActionPluginInterface, ContainerFacto
     }
     $config->save();
 
-    // Gin Login: the space's icon and log-in image on the log-in pages.
+    // Navigation: the space's logo at the top of the sidebar.
+    $navigation = $this->configFactory->getEditable('navigation.settings');
+    if (!$navigation->isNew()) {
+      $navigation->set('logo.provider', 'custom')
+        ->set('logo.path', $logo)
+        ->save();
+    }
+
+    // Gin Login, with Default Admin or Gin: the space's icon and log-in image
+    // on the log-in pages.
     $login = $this->configFactory->getEditable('gin_login.settings');
     if (!$login->isNew()) {
       $images = $this->extensionPathResolver->getPath('module', 'avatar_space') . '/images/';

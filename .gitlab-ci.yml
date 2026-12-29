@@ -5,12 +5,15 @@
 # DrupalPractice, PHPStan, PHPUnit, cspell, ESLint and Stylelint. See
 # https://project.pages.drupalcode.org/gitlab_templates/
 #
-# On top of them, 'functional-testing (Drupal core)' builds a fresh Drupal
-# core (drupal/recommended-project, the Standard profile) with Gin and this
-# module from a Composer path repository (and Avatar from its 1.0.x
-# branch until it has a release), creates the test accounts with random
-# passwords, applies tests/recipes/avatar_space_test, makes the people of
-# tests/fixtures/people.php and runs the webship-js acceptance suite
+# The gates run on Drupal 12 and PHP 8.6, and again on Drupal 11.5 (the
+# previous minor, run on every pipeline).
+#
+# On top of them, 'functional-testing (Drupal 12)' and 'functional-testing
+# (Drupal 11.5)' build a fresh Drupal core (the Standard profile, Default Admin
+# and Navigation) with this module from a Composer path repository (and Avatar
+# from its 1.0.x branch until it has a release), create the test accounts with
+# random passwords, apply tests/recipes/avatar_space_test, make the people of
+# tests/fixtures/people.php and run the webship-js acceptance suite
 # (tests/features) in Chromium.
 ################################################################################
 
@@ -25,10 +28,20 @@ include:
 variables:
   # No yarn.lock is committed; let Yarn 4 create one in CI.
   YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
+  _TARGET_PHP: "8.6"
+  # Drupal 11.5 too, on every pipeline: the module supports ^11.5 || ^12.
+  OPT_IN_TEST_PREVIOUS_MINOR: 1
+  _AUTORUN_PREVIOUS_MINOR: "all"
+  CORE_PREVIOUS_MINOR: "~11.5.0"
   OPT_IN_TEST_NEXT_MAJOR: 1
   SKIP_TEST_ONLY_CHANGES: 1
   # The character's definition is geometry; the model is binary.
   _CSPELL_IGNORE_PATHS: 'tools/*,models/*,yarn.lock'
+
+# The current lane is Drupal 12.
+composer:
+  variables:
+    DRUPAL_CORE: "^12"
 
 # Core's own Yarn must not read this project's .yarnrc.yml.
 .composer-base:
@@ -65,7 +78,10 @@ stylelint:
     YARN_RC_FILENAME: .yarnrc.core.yml
     YARN_NODE_LINKER: node-modules
 
+# Drupal 12's ESLint (flat config) does not take the options the templates
+# give it yet: lint with Drupal 11.5's.
 eslint:
+  needs: ['composer (previous minor)']
   variables:
     YARN_RC_FILENAME: .yarnrc.core.yml
     YARN_NODE_LINKER: node-modules
@@ -91,11 +107,11 @@ eslint:
     FORCE_COLOR: "1"
     WEBSHIP_REPORT_DISABLE: "1"
     _BUILD_DIR: "/tmp/site-build"
-    SITE_PACKAGE: "drupal/recommended-project:^11.4"
+    SITE_PACKAGE: "drupal/recommended-project:^12"
+    CORE_CONSTRAINT: "^12"
     # The versions the Avatar module's AvatarBuilder maps.
     THREE_VERSION: "0.185.1"
     THREE_VRM_VERSION: "3.5.5"
-    INSTALL_PROFILE: "standard"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: on_success
@@ -120,10 +136,13 @@ eslint:
     - corepack enable
     - yarn install
     - ./node_modules/.bin/playwright install --with-deps chromium
-    # A fresh Drupal core with this module from a path repository, and Gin,
-    # the theme of the spaces.
+    # A fresh Drupal core with this module from a path repository. Drupal core
+    # itself rather than drupal/core-recommended, whose pins hold packages
+    # with security advisories that Composer refuses.
     - composer create-project "$SITE_PACKAGE" $_BUILD_DIR --no-interaction --no-progress --no-install --no-scripts
     - cd $_BUILD_DIR
+    - composer remove --no-update drupal/core-recommended
+    - composer require --no-update "drupal/core:$CORE_CONSTRAINT"
     - composer config minimum-stability dev
     - composer config prefer-stable true
     - composer config allow-plugins true -n
@@ -132,7 +151,8 @@ eslint:
     # until it has a release.
     - git clone --depth 1 -b 1.0.x https://git.drupalcode.org/project/avatar.git /tmp/avatar
     - composer config repositories.avatar '{"type":"path","url":"/tmp/avatar","options":{"symlink":false}}'
-    - composer require "drupal/avatar_space:*@dev" "drupal/avatar:*@dev" "drupal/gin:^5" "drupal/gin_login:^2.1" "drush/drush:^13.7" --with-all-dependencies --no-interaction --no-progress
+    # Drush 15: its commands come with Drupal's own `dr`.
+    - composer require "drupal/avatar_space:*@dev" "drupal/avatar:*@dev" "drush/drush:^15" --with-all-dependencies --no-interaction --no-progress
     # The avatar's 3D libraries from the site itself, in /libraries: the
     # suite blocks requests to other hosts (CDNs too) to keep runs hermetic.
     - mkdir -p web/libraries/three web/libraries/three-vrm
@@ -143,35 +163,40 @@ eslint:
     - rm -rf /var/www/html && ln -s $_BUILD_DIR/web /var/www/html
     - chown -R www-data:www-data $_BUILD_DIR
     - service apache2 start
-    - export SIMPLETEST_DB=mysql://$MYSQL_USER:$MYSQL_PASSWORD@database/$MYSQL_DATABASE
+    - export DB_URL=mysql://$MYSQL_USER:$MYSQL_PASSWORD@database/$MYSQL_DATABASE
+    - export DR="php $_BUILD_DIR/vendor/bin/dr"
     # The accounts get random passwords, kept in this job's environment only.
     - export DRUPAL_ADMIN_USER=webmaster SPACE_STAFF_USER=space_staff SPACE_STUDENT_USER=space_student DRUPAL_AUTHENTICATED_USER=authenticated_user
     - export DRUPAL_ADMIN_PASS=$(openssl rand -hex 12) SPACE_STAFF_PASS=$(openssl rand -hex 12) SPACE_STUDENT_PASS=$(openssl rand -hex 12) DRUPAL_AUTHENTICATED_PASS=$(openssl rand -hex 12)
-    # Drupal core's installer, with the Standard profile.
-    - set -o pipefail && $_BUILD_DIR/vendor/bin/drush site:install $INSTALL_PROFILE --db-url="$SIMPLETEST_DB" --site-name="Avatar Space" --account-name="$DRUPAL_ADMIN_USER" --account-mail=webmaster@example.test --account-pass="$DRUPAL_ADMIN_PASS" -y | grep -viE "pass|/user/reset"
-    - $_BUILD_DIR/vendor/bin/drush recipe "$CI_PROJECT_DIR/tests/recipes/avatar_space_test" -y
-    - $_BUILD_DIR/vendor/bin/drush user:create space_staff --mail=space_staff@example.test --password="$SPACE_STAFF_PASS"
-    - $_BUILD_DIR/vendor/bin/drush user:role:add space_test_staff space_staff
-    - $_BUILD_DIR/vendor/bin/drush user:create space_student --mail=space_student@example.test --password="$SPACE_STUDENT_PASS"
-    - $_BUILD_DIR/vendor/bin/drush user:create authenticated_user --mail=authenticated_user@example.test --password="$DRUPAL_AUTHENTICATED_PASS"
-    - $_BUILD_DIR/vendor/bin/drush php:script "$CI_PROJECT_DIR/tests/fixtures/people.php"
+    # Drupal core's installer, with the Standard profile, through a script:
+    # Drupal's own `dr install` builds SQLite sites only.
+    - (cd $_BUILD_DIR/web && ACCOUNT_NAME="$DRUPAL_ADMIN_USER" ACCOUNT_PASS="$DRUPAL_ADMIN_PASS" php "$CI_PROJECT_DIR/tests/scripts/install.php" standard "Avatar Space")
+    - $DR recipe:apply "$CI_PROJECT_DIR/tests/recipes/avatar_space_test"
+    - $DR user:create space_staff --mail=space_staff@example.test --password="$SPACE_STAFF_PASS"
+    - $DR user:role:add space_test_staff space_staff
+    - $DR user:create space_student --mail=space_student@example.test --password="$SPACE_STUDENT_PASS"
+    - $DR user:create authenticated_user --mail=authenticated_user@example.test --password="$DRUPAL_AUTHENTICATED_PASS"
+    - $DR php:script "$CI_PROJECT_DIR/tests/fixtures/people.php"
     # A module with content access grants that comes after the site is
     # installed asks for a rebuild of the content permissions: until then
     # every page stays open.
-    - $_BUILD_DIR/vendor/bin/drush php:eval '\Drupal::service(\Drupal\node\NodeAccessRebuild::class)->rebuild();'
-    # Cron applies the "top_toolbar" setting of the fixtures: Navigation gives
-    # way to the toolbar. The cache rebuild after it is needed: the cron run
-    # that swaps the modules leaves the old list of modules in the caches.
-    - $_BUILD_DIR/vendor/bin/drush core:cron
-    - $_BUILD_DIR/vendor/bin/drush cache:rebuild
+    - $DR php:eval '\Drupal::service(\Drupal\node\NodeAccessRebuild::class)->rebuild();'
+    - $DR system:cron
+    - $DR cache:rebuild
     # Apache owns the site's files.
     - chown -R www-data:www-data $_BUILD_DIR/web/sites
   script:
     - cd "$CI_PROJECT_DIR"
     - yarn test
 
-'functional-testing (Drupal core)':
+'functional-testing (Drupal 12)':
   extends: .functional-testing
+
+'functional-testing (Drupal 11.5)':
+  extends: .functional-testing
+  variables:
+    SITE_PACKAGE: "drupal/recommended-project:~11.5.0"
+    CORE_CONSTRAINT: "~11.5.0"
 
 # Up to Drupal 11.4 the CI templates kept deprecations from failing a test; from
 # 11.5 they fail it. Keep the earlier behaviour.

@@ -12,19 +12,21 @@ chatbot (see [Avatar](https://www.drupal.org/project/avatar) and
 ## What it gives a space
 
 - **Colors and logo**: the `brandSpace` config action sets a space's logo,
-  favicon and colors on Gin (accent and focus) or on UI Suite UIkit (UI Skins
-  variables): `gin.settings: { brandSpace: school }`. The spaces are family,
+  favicon and colors on Default Admin, Drupal core's administration theme
+  (accent and focus; Navigation gets the logo), on Gin, or on UI Suite UIkit
+  (UI Skins variables): `default_admin.settings: { brandSpace: school }`. The
+  spaces are family,
   school, university, company and organization.
-- **The toolbar at the top**: with `top_toolbar` on, the Navigation sidebar
-  gives way to the toolbar, which Gin shows at the top, and the left of the
-  page is the avatar's chat. A recipe cannot uninstall a module while it
-  installs a site, so the swap happens when the Webship installer of
-  Website has finished (it uninstalls itself as its last step), or on cron,
-  once per change of the setting. A site template also builds the content
-  permissions of the private people when it is applied, so a site that
-  Drupal core's installer installs from a space is ready at once. Gin shows its toolbar at the top with its
-  `classic_toolbar` setting on `horizontal`, which a space's site template
-  sets next to its colors.
+- **Navigation**: the spaces use Default Admin with the Navigation sidebar,
+  and the avatar's chat docks beside it. The `top_toolbar` setting (the
+  Toolbar module at the top instead of Navigation) takes effect only where
+  the Toolbar module is there: it is deprecated in Drupal 11.5 and gone from
+  Drupal 12. A recipe cannot uninstall a module while it installs a site, so
+  such a swap happens when the Webship installer of Website has finished (it
+  uninstalls itself as its last step), or on cron, once per change of the
+  setting. A site template also builds the content permissions of the
+  private people when it is applied, so a site that Drupal core's installer
+  installs from a space is ready at once.
 - **Private people**: `private_people` lists the content types of people a
   space keeps private, such as the students of a school. Node access grants
   let those with *View private people* see them, and the person themselves
@@ -41,7 +43,8 @@ chatbot (see [Avatar](https://www.drupal.org/project/avatar) and
   `avatar_space:drop_<space>_girl`; each space's guide offers both. They are
   built with the Avatar module's builder: `node
   ../avatar/tools/build-friends.mjs --out models drop_<space>`.
-- **Tabs**: in Gin, a space's main menu shows as tabs in the space's color.
+- **Tabs**: in Default Admin (or Gin), a space's main menu shows as tabs in
+  the space's color.
 
 ## Settings
 
@@ -62,8 +65,9 @@ avatar_space.settings:
     - clubbooking
 ```
 
-Applying another space installs Navigation again; with `top_toolbar` on,
-the next cron run gives the top toolbar back.
+Where the Toolbar module is there and `top_toolbar` is on, applying another
+space installs Navigation again, and the next cron run gives the top toolbar
+back.
 
 ## Space cards
 
@@ -76,7 +80,8 @@ of each list (`homework | /homework`).
 
 ## The log-in page
 
-The `brandSpace` config action also gives Gin Login the space's icon as its
+The `brandSpace` config action also gives Gin Login (which works with
+Default Admin) the space's icon as its
 logo and its own log-in image (`images/login-<space>.jpg`): the space's
 light stage, a soft halo in its color, a faint pattern of its icon, its name,
 and its male avatar, big, waving.
@@ -95,15 +100,16 @@ shows the space's male avatar waving. Avatar Space keeps each space's brand: its
 ## Tests
 
 - **Unit and kernel tests** (`tests/src`): the colors, logo and contrast of
-  each space, the `brandSpace` config action on Gin and on a UI Skins theme,
-  the tabs' library on Gin only, the toolbar at the top on cron and after the
-  Webship installer, the content permissions after a site template, and
+  each space, the `brandSpace` config action on Default Admin, Gin and a UI
+  Skins theme, the tabs' library on Default Admin and Gin only, the toolbar
+  at the top on cron and after the Webship installer where the Toolbar module
+  is there, the content permissions after a site template, and
   private people (pages, lists and grants).
 - **Acceptance tests** (`tests/features`): a
   [webship-js](https://webship.co/docs/webship-js/2.0.x) suite, Playwright and
-  Cucumber, on Drupal core. It logs in as a webmaster, a member of staff, a
+  Cucumber, on Drupal core 12 and 11.5. It logs in as a webmaster, a member of staff, a
   student and an account without a role, and checks the logo and colors of a
-  space in Gin, the main menu as tabs, the private pages of students, and an
+  space in Default Admin and Navigation, the main menu as tabs, the private pages of students, and an
   avatar that is the University Space guide (`avatar_space:drop_university`)
   drawn in 3D.
 

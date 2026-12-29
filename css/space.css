@@ -1,6 +1,7 @@
 /**
  * @file
- * A space in Gin: its main menu as tabs, in the space's own color.
+ * A space in Default Admin (or Gin): its main menu as tabs, in the space's
+ * own color.
  */
 .region-pre-content .menu--main > .menu {
   display: flex;
@@ -9,7 +10,7 @@
   margin: 0 0 1.5rem;
   padding: 0;
   list-style: none;
-  border-block-end: 1px solid var(--gin-border-color, #d4d4d8);
+  border-block-end: 1px solid var(--admin-color-border, var(--gin-border-color, #d4d4d8));
 }
 .region-pre-content .menu--main .menu-item {
   margin: 0;
@@ -21,16 +22,16 @@
   margin-block-end: -1px;
   padding: 0.625rem 1rem;
   text-decoration: none;
-  color: var(--gin-color-text, #222330);
+  color: var(--admin-color-text, var(--gin-color-text, #222330));
   border-block-end: 3px solid transparent;
   font-weight: 600;
 }
 .region-pre-content .menu--main .menu-item a:hover,
 .region-pre-content .menu--main .menu-item a:focus {
-  color: var(--gin-color-primary, #9a3412);
+  color: var(--admin-color-primary, var(--gin-color-primary, #9a3412));
 }
 .region-pre-content .menu--main .menu-item a.is-active,
 .region-pre-content .menu--main .menu-item--active-trail > a {
-  color: var(--gin-color-primary, #9a3412);
-  border-block-end-color: var(--gin-color-primary, #9a3412);
+  color: var(--admin-color-primary, var(--gin-color-primary, #9a3412));
+  border-block-end-color: var(--admin-color-primary, var(--gin-color-primary, #9a3412));
 }

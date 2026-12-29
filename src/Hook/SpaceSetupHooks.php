@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace Drupal\avatar_space\Hook;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Extension\ModuleInstallerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\State\StateInterface;
 use Drupal\node\NodeAccessRebuild;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Finishes a space's setup: the toolbar at the top, the content permissions.
@@ -43,6 +45,8 @@ final class SpaceSetupHooks {
     private readonly ModuleHandlerInterface $moduleHandler,
     private readonly ModuleInstallerInterface $moduleInstaller,
     private readonly StateInterface $state,
+    #[Autowire(service: 'extension.list.module')]
+    private readonly ModuleExtensionList $moduleList,
     private readonly ?NodeAccessRebuild $nodeAccessRebuild = NULL,
   ) {}
 
@@ -90,10 +94,17 @@ final class SpaceSetupHooks {
    * the left of the page stays free for the avatar's chat. It runs once per
    * change of the setting: a site builder who installs Navigation again keeps
    * it, and turning the setting off brings Navigation back.
+   *
+   * The Toolbar module is deprecated in Drupal 11.5 and gone from Drupal 12,
+   * and Default Admin works with Navigation: where the Toolbar module is not
+   * there, the setting changes nothing and Navigation stays.
    */
   private function applyTopToolbar(): void {
     $wanted = (bool) $this->configFactory->get('avatar_space.settings')->get('top_toolbar');
     if ($wanted === (bool) $this->state->get(self::STATE_KEY, FALSE)) {
+      return;
+    }
+    if ($wanted && !$this->moduleList->exists('toolbar')) {
       return;
     }
     if ($wanted) {

@@ -6,9 +6,9 @@ dependencies:
   module:
     - system
   theme:
-    - gin
-id: gin_main_menu
-theme: gin
+    - default_admin
+id: default_admin_main_menu
+theme: default_admin
 region: pre_content
 weight: 1
 provider: null

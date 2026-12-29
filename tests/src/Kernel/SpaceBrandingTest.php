@@ -68,6 +68,35 @@ final class SpaceBrandingTest extends KernelTestBase {
   }
 
   /**
+   * Default Admin gets the space's colors, and Navigation its logo.
+   */
+  #[DataProvider('spaces')]
+  public function testDefaultAdmin(string $space): void {
+    // Their settings schemas: Default Admin and Navigation are in core.
+    $this->container->get('theme_installer')->install(['default_admin']);
+    $this->container->get('module_installer')->install(['navigation']);
+    $this->config('default_admin.settings')
+      ->set('preset_accent_color', 'blue')
+      ->set('layout_density', 'default')
+      ->save();
+    $this->config('navigation.settings')->set('logo.provider', 'default')->save();
+
+    $this->brand('default_admin.settings', $space);
+
+    $brand = SpaceBrands::SPACES[$space];
+    $settings = $this->config('default_admin.settings');
+    $logo = $this->container->get('extension.path.resolver')->getPath('module', 'avatar_space') . '/images/' . $brand['logo'];
+    $this->assertSame('custom', $settings->get('preset_accent_color'));
+    $this->assertSame($brand['primary'], $settings->get('accent_color'));
+    $this->assertSame('custom', $settings->get('preset_focus_color'));
+    $this->assertSame($brand['hover'], $settings->get('focus_color'));
+    $this->assertSame('default', $settings->get('layout_density'));
+    $navigation = $this->config('navigation.settings');
+    $this->assertSame('custom', $navigation->get('logo.provider'));
+    $this->assertSame($logo, $navigation->get('logo.path'));
+  }
+
+  /**
    * A UI Skins theme gets the logo and its design tokens, and keeps its own.
    */
   public function testUiSkinsTheme(): void {

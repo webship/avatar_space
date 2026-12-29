@@ -22,11 +22,12 @@ final class SpacePageHooks {
   /**
    * Implements hook_page_attachments().
    *
-   * The spaces draw their pages with Gin: their main menu shows as tabs.
+   * The spaces draw their pages with Default Admin (or Gin): their main menu
+   * shows as tabs.
    */
   #[Hook('page_attachments')]
   public function pageAttachments(array &$attachments): void {
-    if ($this->themeManager->getActiveTheme()->getName() === 'gin') {
+    if (in_array($this->themeManager->getActiveTheme()->getName(), ['default_admin', 'gin'], TRUE)) {
       $attachments['#attached']['library'][] = 'avatar_space/space';
     }
   }

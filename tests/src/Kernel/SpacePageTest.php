@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * The pages of a space: the tabs of the main menu, on Gin only.
+ * The pages of a space: the tabs of the main menu, on Default Admin and Gin.
  */
 #[Group('avatar_space')]
 #[RunTestsInSeparateProcesses]
@@ -24,10 +24,12 @@ final class SpacePageTest extends KernelTestBase {
   protected static $modules = ['avatar_space', 'system'];
 
   /**
-   * The library of the tabs goes on the pages Gin draws, and no other.
+   * The library of the tabs goes on the pages Default Admin or Gin draws.
    */
-  public function testLibraryOnGinOnly(): void {
-    $this->assertSame(['avatar_space/space'], $this->attachmentsOn('gin')['#attached']['library']);
+  public function testLibraryOnTheAdministrationThemes(): void {
+    foreach (['default_admin', 'gin'] as $theme) {
+      $this->assertSame(['avatar_space/space'], $this->attachmentsOn($theme)['#attached']['library'], $theme);
+    }
     foreach (['claro', 'olivero', 'gin_login'] as $theme) {
       $this->assertSame([], $this->attachmentsOn($theme), $theme);
     }
@@ -37,7 +39,7 @@ final class SpacePageTest extends KernelTestBase {
    * Returns what the module attaches to a page a theme draws.
    */
   private function attachmentsOn(string $theme): array {
-    $theme_manager = $this->createMock(ThemeManagerInterface::class);
+    $theme_manager = $this->createStub(ThemeManagerInterface::class);
     $theme_manager->method('getActiveTheme')->willReturn(new ActiveTheme(['name' => $theme]));
     $attachments = [];
     (new SpacePageHooks($theme_manager))->pageAttachments($attachments);

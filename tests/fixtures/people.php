@@ -62,7 +62,8 @@ foreach ($people as $title => [$type, $alias, $account]) {
   $node->save();
 }
 
-// Two tabs of the main menu, on pages Gin draws: one for each state of a tab.
+// Two tabs of the main menu, on pages Default Admin draws: one for each state
+// of a tab.
 $tabs = [
   'Space test content' => 'internal:/admin/content',
   'Space test people' => 'internal:/admin/people',

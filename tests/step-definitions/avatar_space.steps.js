@@ -43,8 +43,8 @@ Then(/^the element "([^"]*)" should have the CSS property "([^"]*)" with the val
 });
 
 /**
- * Assert a CSS variable (custom property) as the page's body has it. Gin
- * writes a space's accent color into its variables in the browser.
+ * Assert a CSS variable (custom property) as the page's body has it. Default
+ * Admin writes a space's accent color into its variables.
  *
  * Example #1: Then the page should have the CSS variable "--gin-color-primary" with the value "#1e40af"
  * Example #2: And the page should have the CSS variable "--gin-color-primary" with the value "#9a3412"
