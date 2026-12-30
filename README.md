@@ -34,15 +34,22 @@ chatbot (see [Avatar](https://www.drupal.org/project/avatar) and
   and what an avatar tells all follow the same rule. A site that gets this
   module after its installation rebuilds its content permissions once, as
   Drupal asks: until then every page stays open.
-- **The spaces' characters**: a male and a female built on the Druplicon for
-  each space, in `models/` and `images/`: at home, at school (a pencil and a
-  book), at university (**Professor Drop**, a big graduation cap), at work (a
-  bow tie), the volunteer (a pin), the coach (a sports cap and a whistle), the
-  nurse (a nurse's cap with a plus) and the inspector (a detective hat and a
-  magnifying glass). An avatar uses one as `avatar_space:drop_<space>` or
-  `avatar_space:drop_<space>_girl`; each space's guide offers both. They are
-  built with the Avatar module's builder: `node
-  ../avatar/tools/build-friends.mjs --out models drop_<space>`.
+- **The spaces' characters**: the default character of each space is the
+  Druplicon itself, its own shape, eyes and smile, dressed for the space:
+  `avatar_space:druplicon_<space>` in `models/` and `images/`: at home (a rose
+  heart pin), at school (a pencil and a book), at university (a big graduation
+  cap), at work (a bow tie), the volunteer (a member pin), the coach (a sports
+  cap and a whistle), the nurse (a nurse's cap with a teal plus) and the
+  inspector (a detective hat and a magnifying glass). Dev Space keeps the plain
+  Druplicon of the Avatar module. The other characters a space offers as
+  options are its drop friends, `avatar_space:drop_<space>` and
+  `avatar_space:drop_<space>_girl`, and the Avatar module's Pink Druplicon.
+  They are built with the Avatar module's tools: `node
+  ../avatar/tools/build-friends.mjs --dress --out models <space>` for the
+  dressed Druplicon, `node ../avatar/tools/build-friends.mjs --out models
+  drop_<space>` for a drop friend, and their pictures with `node
+  ../avatar/tools/render-picture.mjs --models models --out images <name>`
+  (one camera for all, so they keep one scale side by side).
 - **Tabs**: in Default Admin (or Gin), a space's main menu shows as tabs in
   the space's color.
 
@@ -84,18 +91,17 @@ The `brandSpace` config action also gives Gin Login (which works with
 Default Admin) the space's icon as its
 logo and its own log-in image (`images/login-<space>.jpg`): the space's
 light stage, a soft halo in its color, a faint pattern of its icon, its name,
-and its male avatar, big, waving.
+and its default character, big, waving.
 
 ## The guide of the spaces
 
-The guide of each space is its own drop, a friend of the Druplicon built
-with the [Avatar](https://www.drupal.org/project/avatar) module's builder and
-shipped here as a male and a female (see *The spaces' characters* above): at
-home, at school, at university with a graduation cap, at work, the volunteer,
-the coach, the nurse and the inspector with a magnifying glass. Each person
-picks the male or the female in the guide's *Avatar and voice* menu. Dev Space has
-the Druplicon and the Pink Druplicon of the Avatar module. Each log-in page
-shows the space's male avatar waving. Avatar Space keeps each space's brand: its logo, colors and log-in page.
+The guide of each space has the space's dressed Druplicon as its default
+character (see *The spaces' characters* above), with the drop friends and the
+Pink Druplicon as other characters as options: each person picks one in the
+guide's *Avatar and voice* menu. Dev Space has the Druplicon and the Pink
+Druplicon of the Avatar module. Each log-in page shows the space's default
+character waving. Avatar Space keeps each space's brand: its logo, colors and
+log-in page.
 
 ## Tests
 
